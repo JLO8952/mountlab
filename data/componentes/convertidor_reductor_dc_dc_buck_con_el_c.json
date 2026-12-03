@@ -133,7 +133,28 @@
    48,
    1.6
   ],
-  "forma": "rect"
+  "forma": "rect",
+  "conexiones": {
+   "header": "ninguno",
+   "header_alto": 0,
+   "defecto": "soldado",
+   "soldado": {
+    "altura_superior": 22,
+    "altura_inferior": 0,
+    "holgura_inferior_cableado": 0,
+    "holgura_superior_cableado": 6,
+    "cable": "Cable soldado directo a la placa (AWG 24–28, silicona)",
+    "nota": "Pads o terminales: cables soldados directo."
+   },
+   "jumper": {
+    "altura_superior": 22,
+    "altura_inferior": 8.5,
+    "holgura_inferior_cableado": 22,
+    "holgura_superior_cableado": 0,
+    "cable": "Jumper Dupont 2.54 mm sobre headers",
+    "nota": "No trae header: para usar jumpers hay que soldar un header 2.54 mm hacia abajo."
+   }
+  }
  },
  "zonas": [
   {
@@ -275,7 +296,34 @@
    "cara": "A"
   }
  ],
- "archivos": {},
+ "archivos": {
+  "dxf_huella": {
+   "nombre": "convertidor_reductor_dc_dc_buck_con_el_c_v1_huella.dxf",
+   "version": 1,
+   "fecha": "2026-12-03",
+   "carpeta": "archivos/convertidor_reductor_dc_dc_buck_con_el_c (repositorio)",
+   "url": "https://github.com/JLO8952/mountlab/raw/main/archivos/convertidor_reductor_dc_dc_buck_con_el_c/convertidor_reductor_dc_dc_buck_con_el_c_v1_huella.dxf"
+  },
+  "step_montaje": {
+   "nombre": "convertidor_reductor_dc_dc_buck_con_el_c_v1_montaje.step",
+   "version": 1,
+   "fecha": "2026-12-03",
+   "carpeta": "archivos/convertidor_reductor_dc_dc_buck_con_el_c (repositorio)",
+   "url": "https://github.com/JLO8952/mountlab/raw/main/archivos/convertidor_reductor_dc_dc_buck_con_el_c/convertidor_reductor_dc_dc_buck_con_el_c_v1_montaje.step"
+  },
+  "dxf_plano": {
+   "nombre": "convertidor_reductor_dc_dc_buck_con_el_c_v1_plano.dxf",
+   "version": 1,
+   "fecha": "2026-12-03",
+   "carpeta": "archivos/convertidor_reductor_dc_dc_buck_con_el_c (repositorio)",
+   "url": "https://github.com/JLO8952/mountlab/raw/main/archivos/convertidor_reductor_dc_dc_buck_con_el_c/convertidor_reductor_dc_dc_buck_con_el_c_v1_plano.dxf"
+  },
+  "datasheet": {
+   "fuente": "https://www.xlsemi.com/datasheet/XL4016-EN.pdf",
+   "error": "The read operation timed out",
+   "fecha": "2026-12-03"
+  }
+ },
  "historial": [
   {
    "v": 1,
@@ -695,6 +743,5 @@
    }
   ]
  },
- "cad_pendiente": true,
  "modificado": "2026-12-03T14:15:59.513Z"
 }
