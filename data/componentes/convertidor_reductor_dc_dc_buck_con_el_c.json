@@ -1,0 +1,685 @@
+{
+ "id": "convertidor_reductor_dc_dc_buck_con_el_c",
+ "nombre": "Módulo convertidor DC-DC reductor (Buck) XL4016 300W 8-9A CC/CV",
+ "tipo": "electronico",
+ "categoria": "Energía",
+ "etiquetas": [
+  "DC-DC",
+  "Buck",
+  "Step-Down",
+  "XL4016",
+  "300W",
+  "8A",
+  "9A",
+  "CC/CV",
+  "Regulador",
+  "Fuente"
+ ],
+ "fabricante": "XLSEMI (IC XL4016) / Genérico (módulo)",
+ "referencia": "XL4016 300W CC/CV",
+ "estado": "borrador",
+ "version": 1,
+ "unidad": "und",
+ "ficha": {
+  "descripcion": "Módulo convertidor reductor (step-down) DC-DC no aislado con control de voltaje constante (CV) y corriente constante (CC), capaz de entregar hasta 8 A continuos (9 A pico) y hasta 300 W con refrigeración adecuada. Incorpora doble disipador de aluminio, bobina toroidal de potencia, dos potenciómetros multivuelta de precisión y LED bicolor indicador de estado.",
+  "funcionamiento": "Opera mediante conmutación PWM a frecuencia fija de 180 kHz utilizando el integrado XL4016E1 (TO-220-5L) junto a un diodo Schottky de potencia y un inductor toroidal. Un circuito auxiliar con resistencia shunt de 10 mΩ (R010) y amplificador operacional permite regular tanto el voltaje de salida (CV) como el límite de corriente (CC), cambiando el LED indicador de rojo (carga/CC) a verde (sin carga/carga completa).",
+  "voltaje": "Entrada: 7 V a 40 V DC (recomendado 8 V a 36 V DC); Salida: 1.25 V a 35 V DC ajustable (caída mínima ~1 V)",
+  "corriente": "Salida ajustable 0.2 A a 8 A continuos (máx. 9 A pico); consumo sin carga típico 20-25 mA",
+  "interfaz": "Analógica mediante dos potenciómetros multivuelta 3296 (10 kΩ): CV (voltaje) y CC (corriente); bornera de tornillo de 4 pines",
+  "entradas": "Bornera IN+ e IN- (7 V - 40 V DC)",
+  "salidas": "Bornera OUT+ y OUT- (1.25 V - 35 V DC, hasta 8-9 A / 300 W máx.)",
+  "dimensiones": "65.0 x 48.0 x 24.0 mm (incluyendo disipadores), 4 agujeros de montaje de ~3.0 mm en las esquinas, bornera paso 5.0 mm",
+  "datasheet": "https://www.xlsemi.com/datasheet/XL4016-EN.pdf",
+  "notas": "NO cuenta con protección contra inversión de polaridad en la entrada ni contra corriente inversa (backflow) en la salida: al cargar baterías se debe colocar un diodo Schottky en serie en la salida. Para corrientes superiores a 5-6 A o temperaturas de disipador mayores a 65 °C es obligatorio añadir ventilación forzada. La potencia de 300 W solo se alcanza cerca del voltaje máximo de salida."
+ },
+ "especificaciones": [
+  {
+   "param": "Circuito integrado principal",
+   "valor": "XL4016E1 (TO-220-5L)"
+  },
+  {
+   "param": "Topología",
+   "valor": "Buck (reductor) no aislado, CC/CV"
+  },
+  {
+   "param": "Voltaje de entrada",
+   "valor": "7 V - 40 V DC (óptimo 8 V - 36 V)"
+  },
+  {
+   "param": "Voltaje de salida",
+   "valor": "1.25 V - 35 V DC (ajustable)"
+  },
+  {
+   "param": "Corriente de salida",
+   "valor": "0.2 A - 8 A continuos (9 A máx.)"
+  },
+  {
+   "param": "Potencia máxima",
+   "valor": "300 W (con refrigeración forzada)"
+  },
+  {
+   "param": "Frecuencia de conmutación",
+   "valor": "180 kHz fija"
+  },
+  {
+   "param": "Eficiencia de conversión",
+   "valor": "Hasta 94% - 95%"
+  },
+  {
+   "param": "Rizado de salida",
+   "valor": "~50 mV (24 V a 12 V @ 5 A, ancho de banda 20 MHz)"
+  },
+  {
+   "param": "Regulación de carga / línea",
+   "valor": "±1%"
+  },
+  {
+   "param": "Protecciones",
+   "valor": "Cortocircuito (límite de corriente constante) y apagado térmico del IC"
+  },
+  {
+   "param": "Temperatura de operación",
+   "valor": "-40 °C a +85 °C (agregar ventilador sobre 65 °C)"
+  },
+  {
+   "param": "Indicador visual",
+   "valor": "LED bicolor (Rojo: modo CC/cargando; Verde: modo CV/sin carga)"
+  }
+ ],
+ "imagen": {
+  "src": "img/convertidor_reductor_dc_dc_buck_con_el_c.jpg?v=1796305624137",
+  "origen": "foto subida en el chat"
+ },
+ "precios": [],
+ "busquedas": {},
+ "montaje": {
+  "origen": "centro",
+  "fijacion": "tornillo",
+  "agujeros": [
+   {
+    "x": -29,
+    "y": -14,
+    "d": 3
+   },
+   {
+    "x": -29,
+    "y": 14,
+    "d": 3
+   },
+   {
+    "x": 29,
+    "y": -14,
+    "d": 3
+   },
+   {
+    "x": 29,
+    "y": 14,
+    "d": 3
+   }
+  ],
+  "altura_superior": 22,
+  "altura_inferior": 0,
+  "holgura_inferior_cableado": 0,
+  "nota": "Propuesto por el asistente a partir del datasheet: verificar con calibrador.",
+  "pcb": [
+   65,
+   48,
+   1.6
+  ],
+  "forma": "rect"
+ },
+ "zonas": [
+  {
+   "tipo": "conector",
+   "nombre": "Bornera IN/OUT 4 pines",
+   "cx": -31.75,
+   "cy": 0,
+   "w": 7.5,
+   "h": 21.5,
+   "z": [
+    1.6,
+    11.6
+   ],
+   "salida": "-X",
+   "holgura": 15,
+   "auto": true,
+   "pieza": "p1"
+  },
+  {
+   "tipo": "calor",
+   "nombre": "Disipador XL4016",
+   "cx": -2,
+   "cy": -19,
+   "w": 52,
+   "h": 10,
+   "z": [
+    1.6,
+    23.6
+   ],
+   "salida": "+Z",
+   "holgura": 10,
+   "auto": true,
+   "pieza": "p2"
+  },
+  {
+   "tipo": "calor",
+   "nombre": "Disipador diodo Schottky",
+   "cx": -2,
+   "cy": 19,
+   "w": 52,
+   "h": 10,
+   "z": [
+    1.6,
+    23.6
+   ],
+   "salida": "+Z",
+   "holgura": 10,
+   "auto": true,
+   "pieza": "p3"
+  },
+  {
+   "tipo": "led",
+   "nombre": "LED bicolor CC/CV",
+   "cx": -12.5,
+   "cy": 0,
+   "w": 3,
+   "h": 3,
+   "z": [
+    1.6,
+    6.1
+   ],
+   "salida": "+Z",
+   "holgura": 2,
+   "auto": true,
+   "pieza": "p8"
+  },
+  {
+   "tipo": "ajuste",
+   "nombre": "Potenciómetro CV (Voltaje)",
+   "cx": 28,
+   "cy": -5.5,
+   "w": 6.5,
+   "h": 6.5,
+   "z": [
+    1.6,
+    7.1
+   ],
+   "salida": "+Z",
+   "holgura": 5,
+   "auto": true,
+   "pieza": "p10"
+  },
+  {
+   "tipo": "ajuste",
+   "nombre": "Potenciómetro CC (Corriente)",
+   "cx": 28,
+   "cy": 5.5,
+   "w": 6.5,
+   "h": 6.5,
+   "z": [
+    1.6,
+    7.1
+   ],
+   "salida": "+Z",
+   "holgura": 5,
+   "auto": true,
+   "pieza": "p11"
+  }
+ ],
+ "pines": [
+  {
+   "n": "IN+",
+   "func": "Entrada de alimentación positiva DC (7 V a 40 V)",
+   "x": -28,
+   "y": -7.5,
+   "conector": "Bornera IN/OUT 4 pines",
+   "pieza": "p1",
+   "idx": 0,
+   "cara": "A"
+  },
+  {
+   "n": "IN-",
+   "func": "Entrada de alimentación negativa / Tierra (GND)",
+   "x": -28,
+   "y": -2.5,
+   "conector": "Bornera IN/OUT 4 pines",
+   "pieza": "p1",
+   "idx": 1,
+   "cara": "A"
+  },
+  {
+   "n": "OUT-",
+   "func": "Salida negativa DC (conectada a GND a través de resistencia shunt R010)",
+   "x": -28,
+   "y": 2.5,
+   "conector": "Bornera IN/OUT 4 pines",
+   "pieza": "p1",
+   "idx": 2,
+   "cara": "A"
+  },
+  {
+   "n": "OUT+",
+   "func": "Salida positiva DC regulada (1.25 V a 35 V)",
+   "x": -28,
+   "y": 7.5,
+   "conector": "Bornera IN/OUT 4 pines",
+   "pieza": "p1",
+   "idx": 3,
+   "cara": "A"
+  }
+ ],
+ "archivos": {},
+ "historial": [
+  {
+   "v": 1,
+   "fecha": "2026-12-03",
+   "nota": "Creado con datos de datasheet subido (lectura local) (aprobado): nombre, tipo, categoria, etiquetas, fabricante, referencia, ficha.descripcion, ficha.funcionamiento, ficha.voltaje, ficha.corriente, ficha.interfaz, ficha.entradas, ficha.salidas, ficha.dimensiones, ficha.datasheet, ficha.notas, especificaciones, pines, montaje, modelo",
+   "cambios": [
+    "nombre",
+    "tipo",
+    "categoria",
+    "etiquetas",
+    "fabricante",
+    "referencia",
+    "ficha.descripcion",
+    "ficha.funcionamiento",
+    "ficha.voltaje",
+    "ficha.corriente",
+    "ficha.interfaz",
+    "ficha.entradas",
+    "ficha.salidas",
+    "ficha.dimensiones",
+    "ficha.datasheet",
+    "ficha.notas",
+    "especificaciones",
+    "pines",
+    "montaje",
+    "modelo"
+   ]
+  }
+ ],
+ "modelo": {
+  "version": 1,
+  "base": {
+   "tipo": "placa",
+   "forma": "rect",
+   "L": 65,
+   "W": 48,
+   "d": 30,
+   "espesor": 1.6,
+   "radio": 0,
+   "color": "#16a34a"
+  },
+  "piezas": [
+   {
+    "id": "p1",
+    "plantilla": "bornera",
+    "nombre": "Bornera IN/OUT 4 pines",
+    "cara": "A",
+    "x": -28,
+    "y": 0,
+    "rot": 90,
+    "z": 0,
+    "params": {
+     "n": 4
+    }
+   },
+   {
+    "id": "p2",
+    "plantilla": "disipador",
+    "nombre": "Disipador XL4016",
+    "cara": "A",
+    "x": -2,
+    "y": -19,
+    "rot": 0,
+    "z": 0,
+    "params": {
+     "w": 52,
+     "h": 10,
+     "alto": 22
+    }
+   },
+   {
+    "id": "p3",
+    "plantilla": "disipador",
+    "nombre": "Disipador diodo Schottky",
+    "cara": "A",
+    "x": -2,
+    "y": 19,
+    "rot": 0,
+    "z": 0,
+    "params": {
+     "w": 52,
+     "h": 10,
+     "alto": 22
+    }
+   },
+   {
+    "id": "p4",
+    "plantilla": "electrolitico",
+    "nombre": "Capacitor entrada 1",
+    "cara": "A",
+    "x": -18,
+    "y": -6.5,
+    "rot": 0,
+    "z": 0,
+    "params": {
+     "d": 10,
+     "alto": 16
+    }
+   },
+   {
+    "id": "p5",
+    "plantilla": "electrolitico",
+    "nombre": "Capacitor salida 1",
+    "cara": "A",
+    "x": -18,
+    "y": 6.5,
+    "rot": 0,
+    "z": 0,
+    "params": {
+     "d": 10,
+     "alto": 16
+    }
+   },
+   {
+    "id": "p6",
+    "plantilla": "electrolitico",
+    "nombre": "Capacitor entrada 2",
+    "cara": "A",
+    "x": -7,
+    "y": -6.5,
+    "rot": 0,
+    "z": 0,
+    "params": {
+     "d": 10,
+     "alto": 16
+    }
+   },
+   {
+    "id": "p7",
+    "plantilla": "electrolitico",
+    "nombre": "Capacitor salida 2",
+    "cara": "A",
+    "x": -7,
+    "y": 6.5,
+    "rot": 0,
+    "z": 0,
+    "params": {
+     "d": 10,
+     "alto": 16
+    }
+   },
+   {
+    "id": "p8",
+    "plantilla": "led_th",
+    "nombre": "LED bicolor CC/CV",
+    "cara": "A",
+    "x": -12.5,
+    "y": 0,
+    "rot": 0,
+    "z": 0,
+    "params": {
+     "d": 3,
+     "color": "rojo"
+    }
+   },
+   {
+    "id": "p9",
+    "plantilla": "f_cil",
+    "nombre": "Inductor toroidal",
+    "cara": "A",
+    "x": 12,
+    "y": 0,
+    "rot": 0,
+    "z": 0,
+    "params": {
+     "d": 23,
+     "alto": 14,
+     "color": "#64748b"
+    }
+   },
+   {
+    "id": "p10",
+    "plantilla": "trimmer",
+    "nombre": "Potenciómetro CV (Voltaje)",
+    "cara": "A",
+    "x": 28,
+    "y": -5.5,
+    "rot": 0,
+    "z": 0,
+    "params": {}
+   },
+   {
+    "id": "p11",
+    "plantilla": "trimmer",
+    "nombre": "Potenciómetro CC (Corriente)",
+    "cara": "A",
+    "x": 28,
+    "y": 5.5,
+    "rot": 0,
+    "z": 0,
+    "params": {}
+   }
+  ],
+  "cuerpos": [
+   {
+    "f": "caja",
+    "cx": -28,
+    "cy": 0,
+    "z0": 1.6,
+    "z1": 11.6,
+    "color": "#2563eb",
+    "pieza": "p1",
+    "w": 7.5,
+    "h": 21.5
+   },
+   {
+    "f": "cil",
+    "cx": -27,
+    "cy": -7.5,
+    "z0": 11.6,
+    "z1": 12,
+    "color": "#cbd5e1",
+    "pieza": "p1",
+    "d": 3
+   },
+   {
+    "f": "cil",
+    "cx": -27,
+    "cy": -2.5,
+    "z0": 11.6,
+    "z1": 12,
+    "color": "#cbd5e1",
+    "pieza": "p1",
+    "d": 3
+   },
+   {
+    "f": "cil",
+    "cx": -27,
+    "cy": 2.5,
+    "z0": 11.6,
+    "z1": 12,
+    "color": "#cbd5e1",
+    "pieza": "p1",
+    "d": 3
+   },
+   {
+    "f": "cil",
+    "cx": -27,
+    "cy": 7.5,
+    "z0": 11.6,
+    "z1": 12,
+    "color": "#cbd5e1",
+    "pieza": "p1",
+    "d": 3
+   },
+   {
+    "f": "caja",
+    "cx": -2,
+    "cy": -19,
+    "z0": 1.6,
+    "z1": 23.6,
+    "color": "#cbd5e1",
+    "pieza": "p2",
+    "w": 52,
+    "h": 10
+   },
+   {
+    "f": "caja",
+    "cx": -2,
+    "cy": 19,
+    "z0": 1.6,
+    "z1": 23.6,
+    "color": "#cbd5e1",
+    "pieza": "p3",
+    "w": 52,
+    "h": 10
+   },
+   {
+    "f": "cil",
+    "cx": -18,
+    "cy": -6.5,
+    "z0": 1.6,
+    "z1": 17.6,
+    "color": "#2563eb",
+    "pieza": "p4",
+    "d": 10
+   },
+   {
+    "f": "cil",
+    "cx": -18,
+    "cy": -6.5,
+    "z0": 17.6,
+    "z1": 17.7,
+    "color": "#cbd5e1",
+    "pieza": "p4",
+    "d": 8
+   },
+   {
+    "f": "cil",
+    "cx": -18,
+    "cy": 6.5,
+    "z0": 1.6,
+    "z1": 17.6,
+    "color": "#2563eb",
+    "pieza": "p5",
+    "d": 10
+   },
+   {
+    "f": "cil",
+    "cx": -18,
+    "cy": 6.5,
+    "z0": 17.6,
+    "z1": 17.7,
+    "color": "#cbd5e1",
+    "pieza": "p5",
+    "d": 8
+   },
+   {
+    "f": "cil",
+    "cx": -7,
+    "cy": -6.5,
+    "z0": 1.6,
+    "z1": 17.6,
+    "color": "#2563eb",
+    "pieza": "p6",
+    "d": 10
+   },
+   {
+    "f": "cil",
+    "cx": -7,
+    "cy": -6.5,
+    "z0": 17.6,
+    "z1": 17.7,
+    "color": "#cbd5e1",
+    "pieza": "p6",
+    "d": 8
+   },
+   {
+    "f": "cil",
+    "cx": -7,
+    "cy": 6.5,
+    "z0": 1.6,
+    "z1": 17.6,
+    "color": "#2563eb",
+    "pieza": "p7",
+    "d": 10
+   },
+   {
+    "f": "cil",
+    "cx": -7,
+    "cy": 6.5,
+    "z0": 17.6,
+    "z1": 17.7,
+    "color": "#cbd5e1",
+    "pieza": "p7",
+    "d": 8
+   },
+   {
+    "f": "cil",
+    "cx": -12.5,
+    "cy": 0,
+    "z0": 1.6,
+    "z1": 6.1,
+    "color": "#dc2626",
+    "pieza": "p8",
+    "d": 3
+   },
+   {
+    "f": "cil",
+    "cx": 12,
+    "cy": 0,
+    "z0": 1.6,
+    "z1": 15.6,
+    "color": "#64748b",
+    "pieza": "p9",
+    "d": 23
+   },
+   {
+    "f": "caja",
+    "cx": 28,
+    "cy": -5.5,
+    "z0": 1.6,
+    "z1": 6.1,
+    "color": "#2563eb",
+    "pieza": "p10",
+    "w": 6.5,
+    "h": 6.5
+   },
+   {
+    "f": "cil",
+    "cx": 28,
+    "cy": -5.5,
+    "z0": 6.1,
+    "z1": 7.1,
+    "color": "#f1f5f9",
+    "pieza": "p10",
+    "d": 3
+   },
+   {
+    "f": "caja",
+    "cx": 28,
+    "cy": 5.5,
+    "z0": 1.6,
+    "z1": 6.1,
+    "color": "#2563eb",
+    "pieza": "p11",
+    "w": 6.5,
+    "h": 6.5
+   },
+   {
+    "f": "cil",
+    "cx": 28,
+    "cy": 5.5,
+    "z0": 6.1,
+    "z1": 7.1,
+    "color": "#f1f5f9",
+    "pieza": "p11",
+    "d": 3
+   }
+  ]
+ },
+ "cad_pendiente": true,
+ "modificado": "2026-12-03T13:47:01.631Z"
+}
