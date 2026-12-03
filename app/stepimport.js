@@ -84,6 +84,11 @@
     const raiz = nodo || res.root, out = [];
     if ((raiz.children || []).length) { if ((raiz.meshes || []).length) out.push({ nombre: raiz.name || "Cuerpo", mallas: raiz.meshes }); raiz.children.forEach(ch => { const ms = juntar(ch); if (ms.length) out.push({ nombre: ch.name || "Pieza", mallas: ms }); }); }
     else M.forEach((m, i) => out.push({ nombre: m.name || raiz.name || `Cuerpo ${i + 1}`, mallas: [i] }));
+    // los STEP de MountLab traen cada cuerpo de una pieza como «A_Nombre_1», «A_Nombre_2»…: se juntan en una sola pieza
+    const grupos = new Map(), juntas = [];
+    for (const p of out) { const m = /^([AB]_.+)_\d+$/.exec(p.nombre || ""); if (!m) { juntas.push(p); continue; }
+      const g = grupos.get(m[1]); if (g) g.mallas = g.mallas.concat(p.mallas); else { const n = { nombre: m[1], mallas: p.mallas.slice() }; grupos.set(m[1], n); juntas.push(n); } }
+    out.length = 0; out.push(...juntas);
     return { titulo: (res.root.children && res.root.children.length === 1 ? res.root.children[0].name : res.root.name) || raiz.name || "", partes: out };
   }
   const colorMalla = m => { if (m.color) return m.color; const f = (m.brep_faces || []).filter(x => x.color); if (!f.length) return null; const cnt = {}; let best = null; for (const x of f) { const k = x.color.join(","); cnt[k] = (cnt[k] || 0) + (x.last - x.first + 1); if (!best || cnt[k] > cnt[best]) best = k; } return best.split(",").map(Number); };
@@ -95,7 +100,7 @@
   }
 
   // ------------------------------------------------------------------ nombres y tipos
-  const limpiarNombre = s => String(s || "").replace(/--3DModel-STEP-\d+/gi, "").replace(/\.(step|stp|sldprt|sldasm|iges?|wrl)$/i, "").replace(/[_]+/g, " ").replace(/\s+/g, " ").trim();
+  const limpiarNombre = s => String(s || "").replace(/^[AB]_(?=\S)/, "").replace(/--3DModel-STEP-\d+/gi, "").replace(/\.(step|stp|sldprt|sldasm|iges?|wrl)$/i, "").replace(/[_]+/g, " ").replace(/\s+/g, " ").trim();
   const TIPOS = [
     { re: /usb.?c\b|type.?c|usb4105|usb4110|usb4085|usb.?3\.?1|gct.?usb4/i, n: "USB-C", zona: "usb", col: "#cbd5e1" },
     { re: /micro.?usb|usb.?micro|10118194|zx62/i, n: "Micro USB", zona: "usb", col: "#cbd5e1" },
@@ -140,7 +145,7 @@
       let x0 = 1e18, y0 = 1e18, z0 = 1e18, x1 = -1e18, y1 = -1e18, z1 = -1e18, n = 0;
       for (const m of ms) { const a = m.attributes.position.array; n += a.length / 3; for (let k = 0; k < a.length; k += 3) { x0 = Math.min(x0, a[k]); x1 = Math.max(x1, a[k]); y0 = Math.min(y0, a[k + 1]); y1 = Math.max(y1, a[k + 1]); z0 = Math.min(z0, a[k + 2]); z1 = Math.max(z1, a[k + 2]); } }
       return { i, nombre: limpiarNombre(p.nombre) || `Pieza ${i + 1}`, crudo: p.nombre, ms, n, bb: [x0, x1, y0, y1, z0, z1] };
-    }).filter(p => p.n > 0);
+    }).filter(p => p.n > 0 && !/^(Z\d{2}[_ ]|H\d{2}[_ ]holgura)/.test(p.crudo || ""));   // zonas y holguras de los STEP de MountLab: no son piezas
     if (!P.length) throw new Error("El STEP no tiene sólidos");
 
     // ---- 1. la placa: la parte con la mayor cara plana y poco espesor en esa dirección
@@ -176,6 +181,10 @@
     let arriba = 0, abajo = 0; const mid = (zLo + zHi) / 2;
     for (const p of P) { if (p === pcb) continue; const [lo, hi] = extension(p, Z), vol = (p.bb[1] - p.bb[0]) * (p.bb[3] - p.bb[2]) * (p.bb[5] - p.bb[4]); if ((lo + hi) / 2 >= mid) arriba += vol; else abajo += vol; }
     let O = O0; if (abajo > arriba * 1.05) { Z = Z.map(v => -v); O = [0, 1, 2].map(j => O0[j] + Z[j] * -esp); }   // se voltea (giro de 180° sobre X): la cara con más piezas queda arriba
+    // ¿el archivo ya está en el marco de MountLab (placa centrada en el origen, cara inferior en z = 0, Z hacia arriba)? → se respeta tal cual
+    const bbP = pcb.bb, yaEnMarco = Math.abs(nPcb[2]) > 0.9999 && Math.abs((bbP[0] + bbP[1]) / 2) < 0.6 && Math.abs((bbP[2] + bbP[3]) / 2) < 0.6 && Math.abs(bbP[4]) < 0.06;
+    const marcoArchivo = opt.marco === "archivo" || (opt.marco !== "normalizar" && yaEnMarco);
+    if (marcoArchivo) { Z = [0, 0, 1]; X = [1, 0, 0]; O = [0, 0, 0]; esp = bbP[5] - bbP[4]; }
     let Y = cross(Z, X);
     const aMarco = q => { const d = sub(q, O); return [dot(d, X), dot(d, Y), dot(d, Z)]; };
     // si al girar quedó la placa al revés, la cara inferior es z = 0
@@ -183,7 +192,7 @@
     const T = P.map(p => p.ms.map(m => { const a = m.attributes.position.array, b = new Float32Array(a.length); for (let k = 0; k < a.length; k += 3) { const q = aMarco([a[k], a[k + 1], a[k + 2]]); b[k] = q[0]; b[k + 1] = q[1]; b[k + 2] = q[2]; } return { pos: b, idx: Uint32Array.from(m.index.array), color: colorMalla(m) }; }));
     P.forEach((p, i) => { p.T = T[i]; let x0 = 1e18, y0 = 1e18, z0 = 1e18, x1 = -1e18, y1 = -1e18, z1 = -1e18; for (const m of p.T) for (let k = 0; k < m.pos.length; k += 3) { x0 = Math.min(x0, m.pos[k]); x1 = Math.max(x1, m.pos[k]); y0 = Math.min(y0, m.pos[k + 1]); y1 = Math.max(y1, m.pos[k + 1]); z0 = Math.min(z0, m.pos[k + 2]); z1 = Math.max(z1, m.pos[k + 2]); } p.b = [x0, x1, y0, y1, z0, z1]; });
     // reajuste fino: la placa de z 0 a esp exactos
-    const zb = pcb.b[4]; if (Math.abs(zb) > 1e-4) for (const p of P) { for (const m of p.T) for (let k = 2; k < m.pos.length; k += 3) m.pos[k] -= zb; p.b[4] -= zb; p.b[5] -= zb; }
+    const zb = pcb.b[4]; if (!marcoArchivo && Math.abs(zb) > 1e-4) for (const p of P) { for (const m of p.T) for (let k = 2; k < m.pos.length; k += 3) m.pos[k] -= zb; p.b[4] -= zb; p.b[5] -= zb; }
     esp = pcb.b[5] - pcb.b[4];
 
     // ---- 3. contorno y agujeros de la placa (bordes de la cara superior)
@@ -224,7 +233,7 @@
       const bx = pcb.b; base = { tipo: "prisma", forma: "rect", L: r2(bx[1] - bx[0]), W: r2(bx[3] - bx[2]), d: r2(bx[1] - bx[0]), espesor: r2(esp), radio: 0, color: hex(colorMalla(pcb.ms[0])) || "#475569" };
     }
     // centro de la placa = origen
-    const cx0 = (pcb.b[0] + pcb.b[1]) / 2, cy0 = (pcb.b[2] + pcb.b[3]) / 2;
+    const cx0 = marcoArchivo ? 0 : (pcb.b[0] + pcb.b[1]) / 2, cy0 = marcoArchivo ? 0 : (pcb.b[2] + pcb.b[3]) / 2;
     if (Math.abs(cx0) > 1e-4 || Math.abs(cy0) > 1e-4) { for (const p of P) { for (const m of p.T) for (let k = 0; k < m.pos.length; k += 3) { m.pos[k] -= cx0; m.pos[k + 1] -= cy0; } p.b[0] -= cx0; p.b[1] -= cx0; p.b[2] -= cy0; p.b[3] -= cy0; } agujeros = agujeros.map(a => ({ x: r2(a.x - cx0), y: r2(a.y - cy0), d: a.d })); }
     const Lp = base.L, Wp = base.W;
 
@@ -322,7 +331,7 @@
       }
       const nombre = tipo ? `${tipo.n} · ${p.nombre}` : p.nombre;
       nPz++;
-      const pz = { id: "s" + nPz, plantilla: "importada", nombre: nombre.slice(0, 70), cara: B ? "B" : "A", x: cx, y: cy, rot: 0, z: 0, params: { prim: primL, zona }, origen: "step" };
+      const pz = { id: "s" + nPz, nombreStep: p.nombre, plantilla: "importada", nombre: nombre.slice(0, 70), cara: B ? "B" : "A", x: cx, y: cy, rot: 0, z: 0, params: { prim: primL, zona }, origen: "step" };
       if (lado[1] > 0.3) pz.sobresale = true;
       piezas.push(pz);
       const Vm = primL.reduce((s, q) => s + MLPlant.volumen(q.f === "perfil" ? Object.assign({}, q) : q), 0);
@@ -338,7 +347,7 @@
     // alturas
     let top = esp, bot = 0; P.forEach(p => { if (p !== pcb) { top = Math.max(top, p.b[5]); bot = Math.min(bot, p.b[4]); } });
     const total = { L: r2(Math.max(...P.map(p => p.b[1])) - Math.min(...P.map(p => p.b[0]))), W: r2(Math.max(...P.map(p => p.b[3])) - Math.min(...P.map(p => p.b[2]))), H: r2(top - bot) };
-    return { titulo: limpiarNombre(titulo), base, piezas, agujeros, avisos, metricas, vista, info: { esp: r2(esp), alturaSup: r2(top - esp), alturaInf: r2(-bot), total, partes: P.length, mallas: M.length, placa: esPlaca } };
+    return { titulo: limpiarNombre(titulo), base, piezas, agujeros, avisos, metricas, vista, info: { marcoArchivo, yaEnMarco, esp: r2(esp), alturaSup: r2(top - esp), alturaInf: r2(-bot), total, partes: P.length, mallas: M.length, placa: esPlaca } };
   }
 
   /** Construye el componente (o el bloque modelo + montaje) a partir de la conversión. */
@@ -350,5 +359,63 @@
     return c;
   }
 
-  window.MLStepImp = { leer, convertir, aComponente, partes, limpiarNombre, _geo: { hull, rectMin, simplificar, circulo, area } };
+
+  // ------------------------------------------------------------------ actualizar un componente con un STEP modificado
+  /** Caja envolvente en el mundo de cada pieza de un componente ya sincronizado: { id → [x0,x1,y0,y1,z0,z1] }. */
+  function cajasPiezas(c) {
+    const out = {};
+    for (const q of (c.modelo && c.modelo.cuerpos) || []) { if (!q.pieza) continue; const w = q.f === "cil" ? q.d : q.w, h = q.f === "cil" ? q.d : q.h, b = out[q.pieza] || [1e9, -1e9, 1e9, -1e9, 1e9, -1e9];
+      out[q.pieza] = [Math.min(b[0], q.cx - w / 2), Math.max(b[1], q.cx + w / 2), Math.min(b[2], q.cy - h / 2), Math.max(b[3], q.cy + h / 2), Math.min(b[4], q.z0), Math.max(b[5], q.z1)]; }
+    return out;
+  }
+  const iou = (a, b) => { let I = 1, A = 1, B = 1; for (let k = 0; k < 3; k++) { const lo = Math.max(a[2 * k], b[2 * k]), hi = Math.min(a[2 * k + 1], b[2 * k + 1]); I *= Math.max(0, hi - lo); A *= Math.max(1e-6, a[2 * k + 1] - a[2 * k]); B *= Math.max(1e-6, b[2 * k + 1] - b[2 * k]); } return I / (A + B - I); };
+  const igualCaja = (a, b, t) => a.every((v, i) => Math.abs(v - b[i]) <= (t || 0.06));
+  const sinPref = n => String(n || "").replace(/^[AB]_/, "").replace(/_\d+(_\d+)?$/, "").replace(/_/g, " ").trim().toLowerCase();
+  /**
+   * Compara el STEP convertido con el componente actual y arma el modelo actualizado:
+   * - piezas que no cambiaron → se conserva la pieza original (plantilla, parámetros, zona, pines);
+   * - piezas modificadas → geometría nueva con el nombre y la zona de la original;
+   * - piezas nuevas → se agregan; piezas que ya no están → se quitan.
+   * Devuelve { c, cambios: { iguales, modificadas, nuevas, quitadas, base, agujeros }, estado: { idNuevo → "igual"|"modificada"|"nueva" } }.
+   */
+  function actualizar(cv, actual, sel) {
+    const viejo = JSON.parse(JSON.stringify(actual)); MLPlant.sincronizar(viejo);
+    const nuevo = aComponente(cv, sel), espN = MLPlant.baseInfo(nuevo.modelo.base).top;
+    const cajV = cajasPiezas(viejo), cajN = cajasPiezas(nuevo), usadas = new Set(), estado = {}, piezas = [], pinesMov = [], cambios = { iguales: [], modificadas: [], nuevas: [], quitadas: [] };
+    const zonasDe = id => (viejo.zonas || []).filter(z => z.pieza === id);
+    for (const pz of nuevo.modelo.piezas) {
+      const bN = cajN[pz.id]; if (!bN) continue;
+      // 1) por nombre (los STEP de MountLab llevan el nombre de la pieza), 2) por superposición
+      let mejor = null, pun = 0;
+      for (const pv of viejo.modelo.piezas || []) { if (usadas.has(pv.id) || !cajV[pv.id]) continue;
+        const nn = t => sinPref(t).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+        const s2 = iou(bN, cajV[pv.id]) + (nn(pz.nombreStep || pz.nombre) && nn(pz.nombreStep || pz.nombre) === nn(pv.nombre) ? 1 : 0);
+        if (s2 > pun) { pun = s2; mejor = pv; } }
+      if (mejor && pun >= 0.35) {
+        usadas.add(mejor.id);
+        if (igualCaja(bN, cajV[mejor.id])) { piezas.push(JSON.parse(JSON.stringify(mejor))); estado[pz.id] = "igual"; cambios.iguales.push(mejor.nombre); continue; }
+        // modificada: geometría nueva, identidad de la original
+        const o = Object.assign({}, pz, { id: mejor.id, nombre: mejor.nombre });
+        if (!o.params.zona) { const z = zonasDe(mejor.id)[0];
+          if (z && !MLPlant.esLateral(o.cara)) { const B = o.cara === "B"; o.params.zona = { tipo: z.tipo, cx: r2(z.cx - o.x), cy: r2(z.cy - o.y), w: z.w, h: z.h, z0: r2(B ? -z.z[1] : z.z[0] - espN), z1: r2(B ? -z.z[0] : z.z[1] - espN), salida: z.salida, holgura: z.holgura }; } }
+        // los pines de la pieza original (con su nombre) se mueven con ella
+        const bv = cajV[mejor.id], dx = ((bN[0] + bN[1]) - (bv[0] + bv[1])) / 2, dy = ((bN[2] + bN[3]) - (bv[2] + bv[3])) / 2;
+        (viejo.pines || []).filter(q => q.pieza === mejor.id).forEach(q => pinesMov.push(Object.assign({}, q, { x: q.x != null ? r2(q.x + dx) : q.x, y: q.y != null ? r2(q.y + dy) : q.y, pieza: undefined })));
+        piezas.push(o); estado[pz.id] = "modificada"; cambios.modificadas.push(mejor.nombre);
+      } else { let id = pz.id; while ((viejo.modelo.piezas || []).some(q => q.id === id) || piezas.some(q => q.id === id)) id += "n"; piezas.push(Object.assign({}, pz, { id })); estado[pz.id] = "nueva"; cambios.nuevas.push(pz.nombre); }
+    }
+    for (const pv of viejo.modelo.piezas || []) if (!usadas.has(pv.id)) cambios.quitadas.push(pv.nombre);
+    // base: si no cambió (medidas y espesor), se conserva la original (contorno, radio, color)
+    const bv = viejo.modelo.base || {}, bn = nuevo.modelo.base, mv = viejo.montaje || {};
+    const baseIgual = bv.tipo === bn.tipo && Math.abs((+bv.L || 0) - bn.L) < 0.06 && Math.abs((+bv.W || 0) - bn.W) < 0.06 && Math.abs((+bv.espesor || 0) - bn.espesor) < 0.06;
+    cambios.base = baseIgual ? "igual" : `${bv.L || "?"} × ${bv.W || "?"} × ${bv.espesor || "?"} → ${bn.L} × ${bn.W} × ${bn.espesor} mm`;
+    const agV = (mv.agujeros || []).map(a => `${r2(a.x)},${r2(a.y)},${r2(a.d)}`).sort().join(" "), agN = nuevo.montaje.agujeros.map(a => `${r2(a.x)},${r2(a.y)},${r2(a.d)}`).sort().join(" ");
+    cambios.agujeros = agV === agN ? "igual" : `${(mv.agujeros || []).length} → ${nuevo.montaje.agujeros.length}`;
+    const c = { modelo: Object.assign({}, nuevo.modelo, { base: baseIgual ? bv : bn, piezas }), montaje: Object.assign({}, mv, { agujeros: cambios.agujeros === "igual" ? (mv.agujeros || []) : nuevo.montaje.agujeros }) };
+    c.modelo.piezas.forEach(q => delete q.nombreStep);
+    MLPlant.sincronizar(c);
+    pinesMov.forEach(q => { delete q.pieza; }); c.pines = (c.pines || []).concat(pinesMov);
+    return { c, cambios, estado };
+  }
+  window.MLStepImp = { leer, convertir, aComponente, actualizar, cajasPiezas, partes, limpiarNombre, _geo: { hull, rectMin, simplificar, circulo, area } };
 })();

@@ -176,7 +176,7 @@
         </div>
         <div class="mo-der">
           <div class="mo-3d"><div id="mo3d"><div class="muted small" style="padding:20px">Cargando vista 3D…</div></div>
-            <div class="mo-3dbar"><button class="sm" data-v="iso">Iso</button><button class="sm" data-v="arriba">Arriba</button><button class="sm" data-v="abajo">Abajo</button><button class="sm" id="moEx">Explotar</button><button class="sm" id="moFoto" title="Usar esta vista como imagen del componente">📷 Imagen</button>${opt.importarStep ? '<button class="sm" id="moStep" title="Reemplazar este modelo por uno generado desde un archivo STEP">🧊 Desde STEP</button>' : ""}${opt.modelarIA ? '<button class="sm" id="moIA" title="Rehacer el modelo con una IA a partir de fotos, plano o medidas">🤖 Con IA</button>' : ""}</div></div>
+            <div class="mo-3dbar"><button class="sm" data-v="iso">Iso</button><button class="sm" data-v="arriba">Arriba</button><button class="sm" data-v="abajo">Abajo</button><button class="sm" id="moEx">Explotar</button><button class="sm" id="moFoto" title="Usar esta vista como imagen del componente">📷 Imagen</button>${opt.importarStep ? '<button class="sm" id="moStep" title="Actualizar este modelo con un STEP (del fabricante o uno que modificaste en tu CAD)">🧊 Actualizar desde STEP</button>' : ""}${opt.modelarIA ? '<button class="sm" id="moIA" title="Rehacer el modelo con una IA a partir de fotos, plano o medidas">🤖 Con IA</button>' : ""}</div></div>
           <div class="panel" id="moPanel"></div>
           <div id="moRev"></div>
         </div></div>`;

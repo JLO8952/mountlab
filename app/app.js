@@ -266,7 +266,8 @@
     const pinta = () => {
       const cv = st.cv;
       app.innerHTML = `<div class="hero"><div><div class="small">${destino ? `<a href="#/c/${encodeURIComponent(destino.id)}">← ${esc(destino.nombre)}</a>` : `<a href="#/nuevo">← Agregar componente</a>`}</div>
-          <h1>🧊 ${destino ? `Modelo de <span>${esc(destino.nombre)}</span> desde STEP` : `Crear componente desde <span>STEP</span>`}</h1>
+          <h1>🧊 ${destino ? `Actualizar el modelo de <span>${esc(destino.nombre)}</span> con un STEP` : `Crear componente desde <span>STEP</span>`}</h1>
+          ${destino ? `<div class="small" style="margin:4px 0">Sirve para el STEP del fabricante o para <b>uno que modificaste</b> (por ejemplo el que exporta MountLab en Archivos CAD, editado en SolidWorks): si conserva el origen de MountLab se respeta tal cual y solo cambia lo que tocaste.</div>` : ""}
           <div class="muted">El STEP solo se usa para generar el modelo de MountLab (placa, contorno, agujeros, piezas y zonas). <b>No se guarda</b>: al aprobar queda únicamente el modelo generado.</div></div></div>
         <div class="panel" id="siCarga" ${cv ? 'style="display:none"' : ""}>
           <div id="siDrop" class="gen-drop" tabindex="0" style="padding:28px"><b>Arrastra aquí el archivo .STEP / .STP</b> o <a href="#" id="siPick">elígelo</a>
@@ -284,16 +285,20 @@
             <div class="kv si-kv">${kv("Placa", cv.info.placa ? `${cv.base.L} × ${cv.base.W} × ${cv.base.espesor} mm` : `sin PCB (base ${cv.base.L} × ${cv.base.W})`)}${kv("Contorno", { rect: "rectangular", redondeada: `esquinas redondeadas R${cv.base.radio}`, redonda: "redondo", contorno: `perfil real (${(cv.base.contorno || []).length} vértices)` }[cv.base.forma] || cv.base.forma)}
               ${kv("Agujeros de montaje", cv.agujeros.length ? cv.agujeros.length + " × Ø" + [...new Set(cv.agujeros.map(a => a.d))].join("/") + " mm" : "ninguno")}${kv("Alto sobre la placa", cv.info.alturaSup + " mm")}${kv("Alto bajo la placa", cv.info.alturaInf + " mm")}${kv("Envolvente total", `${cv.info.total.L} × ${cv.info.total.W} × ${cv.info.total.H} mm`)}</div>
             ${cv.avisos.map(a => `<div class="msg warn small" style="margin-top:8px">${esc(a)}</div>`).join("")}
-            <h3 style="margin-top:14px">${destino ? "Aplicar" : "Datos del componente"}</h3>
-            ${destino ? `<p class="small">Se reemplaza el <b>modelo 3D y el montaje</b> de <b>${esc(destino.nombre)}</b> (ficha, precios y pines con nombre se conservan). Revisa y guarda en la ficha.</p>` : `
+            ${destino ? `<label class="small" style="display:flex;gap:6px;align-items:center;margin-top:8px"><input type="checkbox" id="siMarco" ${cv.info.marcoArchivo ? "checked" : ""} style="width:auto"> Usar las coordenadas del archivo (origen en el centro de la base, z = 0 abajo)${cv.info.yaEnMarco ? ' <span class="tag ok">detectado</span>' : ""}</label>` : ""}
+            <h3 style="margin-top:14px">${destino ? "Cambios frente al modelo actual" : "Datos del componente"}</h3>
+            ${destino ? (() => { const u = actualizacion(), k = u.cambios, li = (t, a, cl) => a.length ? `<div class="small" style="margin-top:4px"><span class="tag ${cl}">${a.length} ${t}</span> ${a.map(esc).join(", ")}</div>` : "";
+              return `${li("sin cambios (se conservan tal cual: plantilla, zona y pines)", k.iguales, "ok")}${li("modificadas (geometría nueva, mismo nombre, zona y pines)", k.modificadas, "")}${li("nuevas", k.nuevas, "")}${li("ya no están (se quitan)", k.quitadas, "warn")}
+                <div class="small" style="margin-top:6px">Base: ${k.base === "igual" ? "sin cambios" : esc(k.base)} · Agujeros: ${k.agujeros === "igual" ? "sin cambios" : esc(k.agujeros)}</div>
+                <p class="small muted" style="margin-top:6px">Se actualizan el modelo 3D y el montaje de <b>${esc(destino.nombre)}</b>; la ficha, los precios y los pines con nombre se conservan. Luego pulsas Guardar (queda una versión nueva).</p>`; })() : `
             <div class="grid2"><div><label>Nombre</label><input id="siN" value="${esc(st.nombre || cv.titulo)}"></div><div><label>Identificador</label><input id="siI" value="${esc(st.id || slug(cv.titulo))}"></div></div>
             <div class="grid2" style="margin-top:6px"><div><label>Tipo</label><select id="siT">${Object.entries(TIPOS).map(([k, n]) => `<option value="${k}" ${k === (st.tipo || "electronico") ? "selected" : ""}>${n}</option>`).join("")}</select></div>
               <div><label>Categoría</label><input id="siC" list="dlCatS" value="${esc(st.cat || catSug(cv))}"><datalist id="dlCatS">${categorias().map(c => `<option>${esc(c)}</option>`).join("")}</datalist></div></div>`}
             <div class="row" style="justify-content:space-between;margin-top:12px;flex-wrap:wrap;gap:6px"><button class="sm ghost" id="siOtro">Usar otro archivo</button><button class="pri" id="siOk">✅ ${destino ? "Aplicar al componente" : "Crear componente"}</button></div></div>
           <div class="panel gen-full si-tabla"><h3 style="margin-top:0">Piezas (${cv.piezas.length}) <span class="small muted">· desmarca las que no quieras en el modelo</span></h3>
-            <div class="tblwrap"><table class="tbl"><thead><tr><th></th><th>Pieza</th><th>Detectado</th><th>Cara</th><th>Medidas (mm)</th><th>Modelo generado</th><th>Zona / salida</th></tr></thead><tbody>
-            ${cv.metricas.map(m => { const pz = cv.piezas.find(p => p.id === m.id), z = pz.params.zona; return `<tr class="${st.sel[m.id] === false ? "si-off" : ""}"><td><input type="checkbox" data-sis="${m.id}" ${st.sel[m.id] === false ? "" : "checked"} style="width:auto"></td>
-              <td><input data-sin="${m.id}" value="${esc(st.nombres[m.id] || pz.nombre)}" style="min-width:200px"></td><td class="small">${esc(m.tipo || "—")}</td><td>${m.cara}</td><td class="small">${m.medidas.join(" × ")}${m.sale ? `<div class="tag warn">sale ${esc(m.sale)}</div>` : ""}</td>
+            <div class="tblwrap"><table class="tbl"><thead><tr><th></th><th>Pieza</th>${destino ? "<th>Cambio</th>" : ""}<th>Detectado</th><th>Cara</th><th>Medidas (mm)</th><th>Modelo generado</th><th>Zona / salida</th></tr></thead><tbody>
+            ${cv.metricas.map(m => { const pz = cv.piezas.find(p => p.id === m.id), z = pz.params.zona, est = destino ? (actualizacion().estado[m.id] || "") : null; return `<tr class="${st.sel[m.id] === false ? "si-off" : ""}"><td><input type="checkbox" data-sis="${m.id}" ${st.sel[m.id] === false ? "" : "checked"} style="width:auto"></td>
+              <td><input data-sin="${m.id}" value="${esc(st.nombres[m.id] || pz.nombre)}" style="min-width:200px"></td>${est !== null ? `<td><span class="tag ${est === "igual" ? "ok" : est === "nueva" ? "" : "warn"}">${{ igual: "igual", modificada: "modificada", nueva: "nueva" }[est] || "—"}</span></td>` : ""}<td class="small">${esc(m.tipo || "—")}</td><td>${m.cara}</td><td class="small">${m.medidas.join(" × ")}${m.sale ? `<div class="tag warn">sale ${esc(m.sale)}</div>` : ""}</td>
               <td class="small">${esc(m.forma)}</td><td class="small">${z ? `${esc(z.tipo)} → ${esc(z.salida)}` : "—"}</td></tr>`; }).join("")}</tbody></table></div></div>
         </div>` : ""}`;
       // carga
@@ -307,7 +312,7 @@
           const buf = await f.arrayBuffer(); msg(`Leyendo ${f.name} (${(f.size / 1e6).toFixed(1)} MB)…`);
           const res = await MLStepImp.leer(buf, t => msg(t));
           msg("Convirtiendo al modelo de MountLab…"); await new Promise(r => setTimeout(r, 30));
-          const cv = MLStepImp.convertir(res);
+          const cv = MLStepImp.convertir(res); st.raw = res; st.marco = null; st.upd = null;
           Object.assign(st, { cv, archivo: f.name, sel: {}, nombres: {}, nombre: "", id: "" });
           if (destino) st.nombre = destino.nombre;
           toast(`Listo en ${((performance.now() - t0) / 1000).toFixed(1)} s: ${cv.piezas.length} piezas`); pinta();
@@ -317,8 +322,9 @@
       const dz = $("#siDrop"); if (dz) { dz.ondragover = e => { e.preventDefault(); dz.classList.add("on"); }; dz.ondragleave = () => dz.classList.remove("on"); dz.ondrop = e => { e.preventDefault(); dz.classList.remove("on"); leerArchivo(e.dataTransfer.files[0]); };
         $("#siPick").onclick = e => { e.preventDefault(); $("#siFile").click(); }; $("#siFile").onchange = e => leerArchivo(e.target.files[0]); }
       if (!cv) return;
-      $("#siOtro").onclick = () => { st.cv = null; pinta(); };
-      $$("[data-sis]").forEach(b => b.onchange = () => { st.sel[b.dataset.sis] = b.checked; b.closest("tr").classList.toggle("si-off", !b.checked); dibuja(); });
+      $("#siOtro").onclick = () => { st.cv = null; st.raw = null; st.upd = null; pinta(); };
+      const sm = $("#siMarco"); if (sm) sm.onchange = () => { try { st.marco = sm.checked ? "archivo" : "normalizar"; st.cv = MLStepImp.convertir(st.raw, { marco: st.marco }); st.sel = {}; st.nombres = {}; st.upd = null; pinta(); } catch (e) { toast("No pude reconvertir: " + e.message); } };
+      $$("[data-sis]").forEach(b => b.onchange = () => { st.sel[b.dataset.sis] = b.checked; b.closest("tr").classList.toggle("si-off", !b.checked); st.upd = null; if (destino) pinta(); else dibuja(); });
       $$("[data-sin]").forEach(b => b.oninput = () => { st.nombres[b.dataset.sin] = b.value; });
       ["siN", "siI", "siT", "siC"].forEach(k => { const e = $("#" + k); if (e) e.oninput = e.onchange = () => { st[{ siN: "nombre", siI: "id", siT: "tipo", siC: "cat" }[k]] = e.value; if (k === "siN" && !st.idTocado) { st.id = slug(e.value); $("#siI").value = st.id; } if (k === "siI") st.idTocado = true; }; });
       $$("[data-siv]").forEach(b => b.onclick = () => { st.vista = b.dataset.siv; $$("[data-siv]").forEach(x => x.classList.toggle("on", x === b)); camara(); });
@@ -327,7 +333,13 @@
       vistas();
     };
     const catSug = cv => { const t = cv.metricas.map(m => m.tipo).join(" "); return /GNSS/.test(t) ? "Comunicación RF" : /ESP/.test(t) ? "Microcontroladores" : /Pantalla/.test(t) ? "Pantallas" : /Batería/.test(t) ? "Energía" : "Sensores"; };
-    const modeloSel = () => { const cv = st.cv, c = MLStepImp.aComponente(cv, st.sel); c.modelo.piezas.forEach(p => { if (st.nombres[p.id]) p.nombre = st.nombres[p.id]; }); MLPlant.sincronizar(c); return c; };
+    /** Con destino: comparación con el modelo actual (piezas iguales, modificadas, nuevas y quitadas). */
+    const actualizacion = () => {
+      const k = JSON.stringify([st.sel, st.nombres]); if (st.upd && st.upd.k === k) return st.upd.u;
+      const cv = Object.assign({}, st.cv, { piezas: st.cv.piezas.map(p => st.nombres[p.id] ? Object.assign({}, p, { nombre: st.nombres[p.id] }) : p) });
+      const u = MLStepImp.actualizar(cv, S.W && S.W.id === destino.id ? S.W : destino, st.sel); st.upd = { k, u }; return u;
+    };
+    const modeloSel = () => { if (destino) return actualizacion().c; const cv = st.cv, c = MLStepImp.aComponente(cv, st.sel); c.modelo.piezas.forEach(p => { delete p.nombreStep; if (st.nombres[p.id]) p.nombre = st.nombres[p.id]; }); MLPlant.sincronizar(c); return c; };
     // ---- vistas 3D (original y generado, cámaras enlazadas)
     let V = null;
     async function vistas() {
@@ -370,6 +382,7 @@
     function aplicar() {
       const c = modeloSel(), cv = st.cv, nota = `Modelo generado desde STEP (${st.archivo}; ${c.modelo.piezas.length} piezas). El archivo no se guarda.`;
       if (destino) {
+        const k = actualizacion().cambios; S.notaCambio = `Modelo 3D actualizado desde STEP (${st.archivo}): ${k.modificadas.length} modificadas, ${k.nuevas.length} nuevas, ${k.quitadas.length} quitadas${k.base !== "igual" ? ", base " + k.base : ""}${k.agujeros !== "igual" ? ", agujeros " + k.agujeros : ""}`;
         const W = clone(S.W && S.W.id === destino.id ? S.W : destino);
         W.modelo = c.modelo; W.montaje = Object.assign({}, W.montaje || {}, c.montaje); W.zonas = (W.zonas || []).filter(z => !z.auto).concat(c.zonas || []);
         W.pines = (W.pines || []).filter(p => !p.pieza).concat(c.pines || []);
@@ -378,7 +391,7 @@
         const orig = comp(destino.id) ? JSON.stringify(comp(destino.id)) : "{}";
         if (S.nuevo && S.nuevo.id === destino.id) S.nuevo = W;
         S.W = W; S.orig = orig; S.tab = "modelo"; S.stepImp = null;
-        location.hash = "#/c/" + encodeURIComponent(W.id); toast("Modelo aplicado: revisa y pulsa Guardar", 6000); return;
+        location.hash = "#/c/" + encodeURIComponent(W.id); toast(S.notaCambio + ". Revisa y pulsa Guardar.", 7000); return;
       }
       const nombre = ($("#siN").value || cv.titulo).trim(), id = slug($("#siI").value || nombre);
       if (!nombre) return toast("Escribe el nombre"); if (comp(id)) return toast(`Ya existe un componente con el identificador «${id}»: cámbialo`);
@@ -604,12 +617,13 @@
     const W = S.W, O = JSON.parse(S.orig || "{}"), ch = cambiosDe(W, O);
     const geo = ch.some(k => ["modelo", "montaje", "zonas", "pines"].includes(k)) && O.id;
     const nombres = { modelo: "modelo 3D", montaje: "montaje/agujeros", zonas: "zonas", pines: "pines", ficha: "ficha técnica", precios: "precios", imagen: "imagen", especificaciones: "especificaciones", estado: "estado de verificación" };
-    const sug = ch[0] === "nuevo" ? "Creado" : "Actualizado: " + ch.map(k => nombres[k] || k).join(", ");
+    const sug = S.notaCambio && S.W && ch.includes("modelo") ? S.notaCambio : ch[0] === "nuevo" ? "Creado" : "Actualizado: " + ch.map(k => nombres[k] || k).join(", ");
     const nota = await modal(`<h3>Guardar ${esc(W.nombre)}</h3>
       ${geo ? `<div class="msg info">Cambiaste la geometría (${ch.filter(k => ["modelo", "montaje", "zonas", "pines"].includes(k)).join(", ")}): se crea la <b>versión ${(W.version || 1) + 1}</b> y GitHub regenera el DXF y el STEP de montaje.</div>` : ""}
       <div><label>Nota del cambio (queda en el historial)</label><textarea id="gN">${esc(sug)}</textarea></div>
       <div class="row" style="justify-content:flex-end"><button data-close>Cancelar</button><button class="pri" id="gOk">Guardar</button></div>`, (b, close) => { $("#gOk", b).onclick = () => close($("#gN", b).value.trim() || sug); });
     if (nota == null) return;
+    S.notaCambio = null;
     if (geo) { W.version = (W.version || 1) + 1; W.cad_pendiente = true; }
     W.historial = W.historial || [];
     if (O.id) W.historial.push({ v: W.version || 1, fecha: hoy(), nota, cambios: ch });
@@ -915,7 +929,7 @@
         ${W.cad_pendiente ? '<div class="msg warn">Hay cambios de geometría pendientes de regenerar en CAD.</div>' : ""}</div>
       <div class="panel" style="grid-column:1/-1"><h3>Exportar desde el modelo 3D</h3>
         ${W.modelo && W.modelo.base ? `<p class="small muted" style="margin-top:0">Se generan aquí mismo, desde el mismo modelo que ves en la pestaña <b>Modelo 3D</b>: cada pieza es un sólido con su color y nombre. Unidades mm, origen al centro de la placa.</p>
-          <div class="row" style="flex-wrap:wrap;gap:8px"><button class="pri" id="xStep">⬇ STEP (.step)</button><button id="xXt">⬇ Parasolid (.x_t vía SolidWorks)</button><button id="xDxf6">⬇ DXF 6 vistas</button></div>
+          <div class="row" style="flex-wrap:wrap;gap:8px"><button class="pri" id="xStep">⬇ STEP (.step)</button><button id="xXt">⬇ Parasolid (.x_t vía SolidWorks)</button><button id="xDxf6">⬇ DXF 6 vistas</button><a class="btn" href="#/importar-step/${encodeURIComponent(W.id)}" title="Edita el STEP en tu CAD sin mover el origen y súbelo: solo cambia lo que tocaste">⬆ Subir STEP modificado</a></div>
           <div class="small muted" style="margin-top:8px"><b>Parasolid:</b> ese formato solo lo escribe un núcleo Parasolid (SolidWorks, NX, Solid Edge). Se descarga un .zip con el STEP y una macro <code>.swb</code>: descomprímelo y en SolidWorks usa <i>Herramientas → Macro → Ejecutar</i>; deja el <code>.x_t</code> junto al STEP. (También sirve tu macro GestionarSolidos o <i>Guardar como → Parasolid</i>.)</div>`
           : '<div class="small muted">Este componente no tiene modelo 3D paramétrico. Créalo en la pestaña <b>Modelo 3D</b> para exportar STEP, Parasolid y DXF de 6 vistas que coincidan con él. Mientras tanto usa el STEP original de la tabla.</div>'}</div>
       <div class="panel"><h3>Generar</h3>

@@ -117,12 +117,20 @@
     });
     return E(`MANIFOLD_SOLID_BREP('${nmS(S.nombre)}',#${E(`CLOSED_SHELL('',(${caras.map(i => "#" + i).join(",")}))`)})`);
   }
+  /** STEP del componente como ENSAMBLE: la base («PCB») y cada pieza son partes separadas con su nombre y colores
+      (en tu CAD puedes seleccionar, mover o editar cada una; al volver a subirlo, MountLab reconoce cada pieza por su nombre). */
   function step(W, titulo) {
-    const K = emisor(), pr = K.producto(W.id, titulo || W.nombre), origen = K.ax([0, 0, 0], [0, 0, 1], [1, 0, 0]), ids = [];
-    for (const S of solidos(W)) { const sol = brep(K, S, S.T); ids.push(sol); K.color(sol, S.color); }
-    const rep = K.E(`ADVANCED_BREP_SHAPE_REPRESENTATION('${nmS(W.nombre)}',(#${origen}${ids.map(i => ",#" + i).join("")}),#${K.gc})`);
-    K.E(`SHAPE_DEFINITION_REPRESENTATION(#${pr.pds},#${rep})`);
-    return K.texto("modelo 3D de " + W.nombre, W.id + ".step");
+    const M = W.modelo; if (!M || !M.base) return stepEnsamble([], titulo || W.nombre, W.id + ".step");
+    const esp = +M.base.espesor || 1.6, todos = solidos(W), grupos = [], ID0 = { O: [0, 0, 0], X: [1, 0, 0], Y: [0, 1, 0], Z: [0, 0, 1] };
+    const base = todos.filter(s => s.nombre === "PCB" || /^Base_/.test(s.nombre));
+    if (base.length) grupos.push({ id: "PCB", nombre: MLPlant.baseInfo(M.base).tipo === "placa" ? "PCB" : "Base", T: ID0, solidos: base });
+    const usados = new Set();
+    for (const p of M.piezas || []) {
+      const lista = MLPlant.cuerposDe(p, esp).map(c => Object.assign({ nombreP: p.nombre || p.plantilla }, c)), sol = solidosPrims(lista);
+      if (!sol.length) continue; let n = String(p.nombre || p.plantilla || p.id), k = 2, n0 = n; while (usados.has(n)) n = `${n0} ${k++}`; usados.add(n);
+      grupos.push({ id: p.id, nombre: n, T: ID0, solidos: sol });
+    }
+    return stepEnsamble(grupos, titulo || W.nombre, W.id + ".step");
   }
   /** Ensamble STEP: grupos = [{ id, nombre, T (ubicación en el ensamble), solidos: [{…perfil, T?, color}] }]. */
   function stepEnsamble(grupos, titulo, archivo) {
