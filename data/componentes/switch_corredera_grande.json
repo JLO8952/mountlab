@@ -136,7 +136,28 @@
    5.5
   ],
   "forma": "rect",
-  "base_tipo": "prisma"
+  "base_tipo": "prisma",
+  "conexiones": {
+   "header": "no_aplica",
+   "header_alto": 0,
+   "defecto": "soldado",
+   "soldado": {
+    "altura_superior": 6,
+    "altura_inferior": 6,
+    "holgura_inferior_cableado": 0,
+    "holgura_superior_cableado": 0,
+    "cable": "Soldado en la placa",
+    "nota": "Se suelda directo en la tarjeta: misma medida en las dos versiones."
+   },
+   "jumper": {
+    "altura_superior": 6,
+    "altura_inferior": 6,
+    "holgura_inferior_cableado": 0,
+    "holgura_superior_cableado": 0,
+    "cable": "Zócalo o protoboard",
+    "nota": "Para pruebas en protoboard o zócalo."
+   }
+  }
  },
  "zonas": [
   {
@@ -188,7 +209,37 @@
    "cara": "B"
   }
  ],
- "archivos": {},
+ "archivos": {
+  "dxf_huella": {
+   "nombre": "switch_corredera_grande_v1_huella.dxf",
+   "version": 1,
+   "fecha": "2026-12-03",
+   "carpeta": "archivos/switch_corredera_grande (repositorio)",
+   "url": "https://github.com/JLO8952/mountlab/raw/main/archivos/switch_corredera_grande/switch_corredera_grande_v1_huella.dxf"
+  },
+  "step_montaje": {
+   "nombre": "switch_corredera_grande_v1_montaje.step",
+   "version": 1,
+   "fecha": "2026-12-03",
+   "carpeta": "archivos/switch_corredera_grande (repositorio)",
+   "url": "https://github.com/JLO8952/mountlab/raw/main/archivos/switch_corredera_grande/switch_corredera_grande_v1_montaje.step"
+  },
+  "dxf_plano": {
+   "nombre": "switch_corredera_grande_v1_plano.dxf",
+   "version": 1,
+   "fecha": "2026-12-03",
+   "carpeta": "archivos/switch_corredera_grande (repositorio)",
+   "url": "https://github.com/JLO8952/mountlab/raw/main/archivos/switch_corredera_grande/switch_corredera_grande_v1_plano.dxf"
+  },
+  "datasheet": {
+   "nombre": "switch_corredera_grande_datasheet.pdf",
+   "fuente": "https://robu-prod-media.s3.ap-south-1.amazonaws.com/uploads/2025/02/SS-12F15.pdf",
+   "fecha": "2026-12-03",
+   "carpeta": "archivos/switch_corredera_grande (repositorio)",
+   "url": "https://github.com/JLO8952/mountlab/raw/main/archivos/switch_corredera_grande/switch_corredera_grande_datasheet.pdf",
+   "kb": 84
+  }
+ },
  "historial": [
   {
    "v": 1,
@@ -325,6 +376,5 @@
    }
   ]
  },
- "cad_pendiente": true,
  "modificado": "2026-12-03T20:58:49.671Z"
 }
