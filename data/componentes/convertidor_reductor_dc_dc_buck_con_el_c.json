@@ -90,7 +90,14 @@
   "src": "img/convertidor_reductor_dc_dc_buck_con_el_c.jpg?v=1796305624137",
   "origen": "foto subida en el chat"
  },
- "precios": [],
+ "precios": [
+  {
+   "proveedor": "Electronilab",
+   "precio_cop": 29900,
+   "url": "https://electronilab.co/tienda/convertidor-dc-dc-xl4016-buck-reductor-9a-300w/?srsltid=AY6E963GH1TNa0MUbsYcQ_sfmmRTXjhcPlW_Z3_Sg_YKJSKYo3rTiB5u",
+   "fecha": "2026-12"
+  }
+ ],
  "busquedas": {},
  "montaje": {
   "origen": "centro",
@@ -295,6 +302,14 @@
     "pines",
     "montaje",
     "modelo"
+   ]
+  },
+  {
+   "v": 1,
+   "fecha": "2026-12-03",
+   "nota": "Actualizado: precios",
+   "cambios": [
+    "precios"
    ]
   }
  ],
@@ -681,5 +696,5 @@
   ]
  },
  "cad_pendiente": true,
- "modificado": "2026-12-03T13:47:01.631Z"
+ "modificado": "2026-12-03T14:15:59.513Z"
 }
