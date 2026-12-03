@@ -1,0 +1,330 @@
+{
+ "id": "switch_corredera_grande",
+ "nombre": "Interruptor deslizante de corredera grande SPDT 3 pines 2 posiciones (SS-12F15G6)",
+ "tipo": "electronico",
+ "categoria": "Interruptores",
+ "etiquetas": [
+  "switch",
+  "interruptor",
+  "corredera",
+  "deslizante",
+  "SPDT",
+  "1P2T",
+  "SS-12F15",
+  "SS12F15G6",
+  "3 pines",
+  "montaje panel"
+ ],
+ "fabricante": "Genérico (serie estándar SS-12F15 / S.T. Industrial)",
+ "referencia": "SS-12F15G6 (SW10 Zamux)",
+ "estado": "borrador",
+ "version": 1,
+ "unidad": "und",
+ "ficha": {
+  "descripcion": "Interruptor mecánico deslizante (slide switch) de 2 posiciones y 3 terminales verticales (SPDT / 1P2T) con bastidor metálico negro y dos orejas laterales con perforaciones para fijación con tornillos en panel o chasis.",
+  "funcionamiento": "Un contacto deslizante interno conecta el terminal central común (COM) con uno de los dos terminales externos (P1 o P2) según la posición del mando negro. Puede usarse como selector ON-ON (2 vías) o como interruptor de encendido ON-OFF dejando un terminal externo sin conectar.",
+  "voltaje": "50 V DC máx. (algunas variantes genéricas especifican 30 V DC)",
+  "corriente": "0.5 A máx. (algunas variantes genéricas especifican 0.3 A)",
+  "interfaz": "Electromecánica SPDT (1 polo, 2 tiros / 2 posiciones)",
+  "entradas": "1 terminal común central (COM)",
+  "salidas": "2 terminales conmutados (P1 y P2)",
+  "dimensiones": "Total aprox. 19.6 x 5.6 x 15.0 mm (20 x 6 x 15 mm según vendedor); mando 3 x 3 x 6 mm; paso de pines 3.0 mm; longitud de terminal 6.0 mm; 2 agujeros de montaje aprox. Ø 2.5 mm",
+  "datasheet": "https://robu-prod-media.s3.ap-south-1.amazonaws.com/uploads/2025/02/SS-12F15.pdf",
+  "notas": "En la ficha de Zamux aparece '30 MΩ Max.' como resistencia de contacto por error tipográfico; el valor real en interruptores SS-12F15 es 30 mΩ (miliohmios). Apto para señales lógicas de 3.3 V / 5 V y cargas DC de baja potencia hasta 0.5 A. El paso de 3.0 mm no coincide exactamente con protoboards estándar de 2.54 mm sin forzar ligeramente los pines."
+ },
+ "especificaciones": [
+  {
+   "param": "Referencia estándar",
+   "valor": "SS-12F15 / SS-12F15G6"
+  },
+  {
+   "param": "Configuración de contactos",
+   "valor": "SPDT (1P2T), 2 posiciones (ON-ON / utilizable como ON-OFF)"
+  },
+  {
+   "param": "Número de pines",
+   "valor": "3 pines verticales (THT)"
+  },
+  {
+   "param": "Voltaje máximo de operación",
+   "valor": "50 V DC"
+  },
+  {
+   "param": "Corriente máxima de operación",
+   "valor": "0.5 A"
+  },
+  {
+   "param": "Resistencia de contacto",
+   "valor": "30 mΩ máx. (listado como 30 MΩ por errata en vendedor)"
+  },
+  {
+   "param": "Resistencia de aislamiento",
+   "valor": "100 MΩ mín. a 500 V DC"
+  },
+  {
+   "param": "Vida útil mecánica",
+   "valor": "10000 ciclos"
+  },
+  {
+   "param": "Separación entre pines (paso)",
+   "valor": "3.0 mm"
+  },
+  {
+   "param": "Longitud de terminales",
+   "valor": "6.0 mm"
+  },
+  {
+   "param": "Dimensiones del mando",
+   "valor": "3.0 x 3.0 x 6.0 mm"
+  },
+  {
+   "param": "Dimensiones totales del switch",
+   "valor": "19.6 x 5.6 x 15.0 mm (aprox. 20 x 6 x 15 mm)"
+  },
+  {
+   "param": "Diámetro de agujeros de montaje",
+   "valor": "2.5 mm aprox. (2 orejas laterales)"
+  },
+  {
+   "param": "Materiales",
+   "valor": "Bastidor de acero negro, base de resina fenólica, terminales de latón plateado sobre níquel"
+  }
+ ],
+ "imagen": {
+  "src": "img/switch_corredera_grande.jpg?v=1796331531688",
+  "origen": "foto subida en el chat"
+ },
+ "precios": [
+  {
+   "proveedor": "Zamux Electrónica",
+   "precio_cop": 1400,
+   "url": "https://www.zamux.co/switch-corredera-grande",
+   "fecha": "2026-12",
+   "estimado": false
+  },
+  {
+   "proveedor": "Ferretrónica (referencia mini 3 pines)",
+   "precio_cop": 700,
+   "url": "https://www.ferretronica.com/",
+   "fecha": "2026-12",
+   "estimado": true
+  }
+ ],
+ "busquedas": {},
+ "montaje": {
+  "origen": "centro",
+  "fijacion": "tornillo",
+  "agujeros": [
+   {
+    "x": -7.5,
+    "y": 0,
+    "d": 2.5
+   },
+   {
+    "x": 7.5,
+    "y": 0,
+    "d": 2.5
+   }
+  ],
+  "altura_superior": 6,
+  "altura_inferior": 6,
+  "holgura_inferior_cableado": 0,
+  "nota": "Propuesto por el asistente a partir del datasheet: verificar con calibrador.",
+  "pcb": [
+   19.6,
+   5.6,
+   5.5
+  ],
+  "forma": "rect",
+  "base_tipo": "prisma"
+ },
+ "zonas": [
+  {
+   "tipo": "pines",
+   "nombre": "Terminales_3P",
+   "cx": 0,
+   "cy": 0,
+   "w": 9,
+   "h": 3,
+   "z": [
+    -6,
+    0
+   ],
+   "salida": "-Z",
+   "holgura": 22,
+   "auto": true,
+   "pieza": "p1"
+  }
+ ],
+ "pines": [
+  {
+   "n": "P1",
+   "func": "Terminal conmutado posición 1 (extremo)",
+   "x": -3,
+   "y": 0,
+   "conector": "Terminales_3P",
+   "pieza": "p1",
+   "idx": 0,
+   "cara": "B"
+  },
+  {
+   "n": "COM",
+   "func": "Terminal común central",
+   "x": 0,
+   "y": 0,
+   "conector": "Terminales_3P",
+   "pieza": "p1",
+   "idx": 1,
+   "cara": "B"
+  },
+  {
+   "n": "P2",
+   "func": "Terminal conmutado posición 2 (extremo)",
+   "x": 3,
+   "y": 0,
+   "conector": "Terminales_3P",
+   "pieza": "p1",
+   "idx": 2,
+   "cara": "B"
+  }
+ ],
+ "archivos": {},
+ "historial": [
+  {
+   "v": 1,
+   "fecha": "2026-12-03",
+   "nota": "Creado con datos de datasheet subido (lectura local) (aprobado): nombre, tipo, categoria, etiquetas, fabricante, referencia, ficha.descripcion, ficha.funcionamiento, ficha.voltaje, ficha.corriente, ficha.interfaz, ficha.entradas, ficha.salidas, ficha.dimensiones, ficha.datasheet, ficha.notas, especificaciones, pines, montaje, modelo, precios",
+   "cambios": [
+    "nombre",
+    "tipo",
+    "categoria",
+    "etiquetas",
+    "fabricante",
+    "referencia",
+    "ficha.descripcion",
+    "ficha.funcionamiento",
+    "ficha.voltaje",
+    "ficha.corriente",
+    "ficha.interfaz",
+    "ficha.entradas",
+    "ficha.salidas",
+    "ficha.dimensiones",
+    "ficha.datasheet",
+    "ficha.notas",
+    "especificaciones",
+    "pines",
+    "montaje",
+    "modelo",
+    "precios"
+   ]
+  }
+ ],
+ "modelo": {
+  "version": 1,
+  "base": {
+   "tipo": "prisma",
+   "forma": "rect",
+   "L": 19.6,
+   "W": 5.6,
+   "d": 25,
+   "espesor": 5.5,
+   "radio": 0,
+   "color": "#1f2937"
+  },
+  "piezas": [
+   {
+    "id": "p1",
+    "plantilla": "header_macho",
+    "nombre": "Terminales_3P",
+    "cara": "B",
+    "x": 0,
+    "y": 0,
+    "rot": 0,
+    "z": 0,
+    "params": {
+     "n": 3,
+     "filas": 1,
+     "paso": 3,
+     "alto": 6
+    }
+   },
+   {
+    "id": "p2",
+    "plantilla": "f_caja",
+    "nombre": "Mando_Corredera",
+    "cara": "A",
+    "x": 0,
+    "y": 0,
+    "rot": 0,
+    "z": 0,
+    "params": {
+     "w": 3,
+     "h": 3,
+     "alto": 6,
+     "r": 0.3,
+     "color": "#64748b"
+    }
+   }
+  ],
+  "cuerpos": [
+   {
+    "f": "caja",
+    "cx": 0,
+    "cy": 0,
+    "z0": -2.5,
+    "z1": 0,
+    "color": "#1f2937",
+    "pieza": "p1",
+    "w": 9,
+    "h": 3
+   },
+   {
+    "f": "caja",
+    "cx": -3,
+    "cy": 0,
+    "z0": -6,
+    "z1": -2.5,
+    "color": "#d4a017",
+    "pieza": "p1",
+    "w": 0.64,
+    "h": 0.64
+   },
+   {
+    "f": "caja",
+    "cx": 0,
+    "cy": 0,
+    "z0": -6,
+    "z1": -2.5,
+    "color": "#d4a017",
+    "pieza": "p1",
+    "w": 0.64,
+    "h": 0.64
+   },
+   {
+    "f": "caja",
+    "cx": 3,
+    "cy": 0,
+    "z0": -6,
+    "z1": -2.5,
+    "color": "#d4a017",
+    "pieza": "p1",
+    "w": 0.64,
+    "h": 0.64
+   },
+   {
+    "f": "caja",
+    "cx": 0,
+    "cy": 0,
+    "z0": 5.5,
+    "z1": 11.5,
+    "color": "#64748b",
+    "pieza": "p2",
+    "w": 3,
+    "h": 3,
+    "r": 0.3
+   }
+  ]
+ },
+ "cad_pendiente": true,
+ "modificado": "2026-12-03T20:58:49.671Z"
+}
