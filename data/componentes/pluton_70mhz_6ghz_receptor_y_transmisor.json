@@ -18,7 +18,7 @@
  "fabricante": "Open Source Hardware (proyecto plutoplus / compatible ADI ADALM-PLUTO)",
  "referencia": "PLUTO+ (AD9363 + XC7Z010)",
  "estado": "borrador",
- "version": 1,
+ "version": 2,
  "unidad": "und",
  "ficha": {
   "descripcion": "Transceptor de radio definida por software (SDR) full-duplex 2RX y 2TX en carcasa metálica de aluminio anodizado negro para apantallamiento RFI. Compatible con el ecosistema ADI ADALM-PLUTO y librerías libiio, GNU Radio, SDR# y MATLAB.",
@@ -28,7 +28,7 @@
   "interfaz": "Gigabit Ethernet 1000 Mbps (RJ-45), USB 2.0 OTG (Micro-USB DATA), MicroSD (arranque), JTAG interno, PTT (GPIO0/MIO0)",
   "entradas": "2x RF RX (SMA hembra: RX1, RX2), 1x Alimentación DC_IN 5 V (Micro-USB), 1x Reloj de referencia externo (IPEX interno, máx. 3.3 V), 1x Botón DFU",
   "salidas": "2x RF TX (SMA hembra: TX1, TX2), 1x Control PTT mediante optoacoplador (GPIO0/MIO0, requiere circuito/relé externo)",
-  "dimensiones": "Carcasa aprox. 117 x 79 x 24 mm (1 fuente); PCB interna 100 x 67 mm; 4 conectores SMA en un costado; sin agujeros de montaje pasantes en carcasa",
+  "dimensiones": "Carcasa 102.5 x 71 x 25.5 mm (medición directa); PCB interna 100 x 67 mm; 4 conectores SMA en un costado; sin agujeros de montaje pasantes en carcasa",
   "datasheet": "https://ae-pic-a1.aliexpress-media.com/kf/Se1c35a6c87ad4e23a4e5ce115f6cdbea4.pdf",
   "notas": "Todos los pines de E/S internos operan estrictamente a 1.8 V (no toleran 3.3 V ni 5 V). Jumpers internos clave: URST-MIO46 para firmware Pluto+ con Ethernet; URST-MIO52 para firmware oficial ADI-PlutoSDR o modo DFU; SD-H a 1V8 para arranque desde MicroSD; EXCLK-GND para desactivar el oscilador interno al usar reloj externo IPEX; JTAG#-GND para depuración JTAG. Existen variantes de terceros con Zynq-7020 y USB-C."
  },
@@ -92,6 +92,10 @@
   {
    "param": "Peso aproximado",
    "valor": "110 g"
+  },
+  {
+   "param": "Dimensiones carcasa",
+   "valor": "102.5 x 71 x 25.5 mm"
   }
  ],
  "imagen": {
@@ -122,47 +126,26 @@
   "altura_superior": 0,
   "altura_inferior": 0,
   "holgura_inferior_cableado": 0,
-  "nota": "Propuesto por el asistente a partir del datasheet: verificar con calibrador.",
+  "nota": "Propuesto por el asistente a partir del datasheet: verificar con calibrador. Propuesto por el asistente a partir del datasheet: verificar con calibrador.",
   "pcb": [
-   117,
-   79,
-   24
+   102.5,
+   71,
+   25.5
   ],
   "forma": "rect",
-  "base_tipo": "prisma",
-  "conexiones": {
-   "header": "ninguno",
-   "header_alto": 0,
-   "defecto": "soldado",
-   "soldado": {
-    "altura_superior": 0,
-    "altura_inferior": 0,
-    "holgura_inferior_cableado": 0,
-    "holgura_superior_cableado": 6,
-    "cable": "Cable soldado directo a la placa (AWG 24–28, silicona)",
-    "nota": "Pads o terminales: cables soldados directo."
-   },
-   "jumper": {
-    "altura_superior": 0,
-    "altura_inferior": 8.5,
-    "holgura_inferior_cableado": 22,
-    "holgura_superior_cableado": 0,
-    "cable": "Jumper Dupont 2.54 mm sobre headers",
-    "nota": "No trae header: para usar jumpers hay que soldar un header 2.54 mm hacia abajo."
-   }
-  }
+  "base_tipo": "prisma"
  },
  "zonas": [
   {
    "tipo": "usb",
    "nombre": "USB_DATA",
-   "cx": -59.8,
-   "cy": 12,
+   "cx": -52.55,
+   "cy": 11,
    "w": 2.6,
    "h": 7.5,
    "z": [
-    7.7,
-    13.3
+    8.2,
+    13.8
    ],
    "salida": "-X",
    "holgura": 20,
@@ -172,13 +155,13 @@
   {
    "tipo": "usb",
    "nombre": "DC_IN_5V",
-   "cx": -59.8,
-   "cy": 24,
+   "cx": -52.55,
+   "cy": 22,
    "w": 2.6,
    "h": 7.5,
    "z": [
-    7.7,
-    13.3
+    8.2,
+    13.8
    ],
    "salida": "-X",
    "holgura": 20,
@@ -248,42 +231,40 @@
    "func": "Entrada interna IPEX para reloj de referencia externo (máx. 3.3 V)"
   }
  ],
- "archivos": {
-  "dxf_huella": {
-   "nombre": "pluton_70mhz_6ghz_receptor_y_transmisor_v1_huella.dxf",
-   "version": 1,
-   "fecha": "2026-12-03",
-   "carpeta": "archivos/pluton_70mhz_6ghz_receptor_y_transmisor (repositorio)",
-   "url": "https://github.com/JLO8952/mountlab/raw/main/archivos/pluton_70mhz_6ghz_receptor_y_transmisor/pluton_70mhz_6ghz_receptor_y_transmisor_v1_huella.dxf"
-  },
-  "step_montaje": {
-   "nombre": "pluton_70mhz_6ghz_receptor_y_transmisor_v1_montaje.step",
-   "version": 1,
-   "fecha": "2026-12-03",
-   "carpeta": "archivos/pluton_70mhz_6ghz_receptor_y_transmisor (repositorio)",
-   "url": "https://github.com/JLO8952/mountlab/raw/main/archivos/pluton_70mhz_6ghz_receptor_y_transmisor/pluton_70mhz_6ghz_receptor_y_transmisor_v1_montaje.step"
-  },
-  "dxf_plano": {
-   "nombre": "pluton_70mhz_6ghz_receptor_y_transmisor_v1_plano.dxf",
-   "version": 1,
-   "fecha": "2026-12-03",
-   "carpeta": "archivos/pluton_70mhz_6ghz_receptor_y_transmisor (repositorio)",
-   "url": "https://github.com/JLO8952/mountlab/raw/main/archivos/pluton_70mhz_6ghz_receptor_y_transmisor/pluton_70mhz_6ghz_receptor_y_transmisor_v1_plano.dxf"
-  },
-  "datasheet": {
-   "nombre": "pluton_70mhz_6ghz_receptor_y_transmisor_datasheet.pdf",
-   "fuente": "https://ae-pic-a1.aliexpress-media.com/kf/Se1c35a6c87ad4e23a4e5ce115f6cdbea4.pdf",
-   "fecha": "2026-12-03",
-   "carpeta": "archivos/pluton_70mhz_6ghz_receptor_y_transmisor (repositorio)",
-   "url": "https://github.com/JLO8952/mountlab/raw/main/archivos/pluton_70mhz_6ghz_receptor_y_transmisor/pluton_70mhz_6ghz_receptor_y_transmisor_datasheet.pdf",
-   "kb": 121
-  }
- },
+ "archivos": {},
  "historial": [
   {
    "v": 1,
    "fecha": "2026-12-03",
    "nota": "Creado con datos de datasheet subido (lectura local) (aprobado): nombre, tipo, categoria, etiquetas, fabricante, referencia, ficha.descripcion, ficha.funcionamiento, ficha.voltaje, ficha.corriente, ficha.interfaz, ficha.entradas, ficha.salidas, ficha.dimensiones, ficha.datasheet, ficha.notas, especificaciones, pines, montaje, modelo, precios",
+   "cambios": [
+    "nombre",
+    "tipo",
+    "categoria",
+    "etiquetas",
+    "fabricante",
+    "referencia",
+    "ficha.descripcion",
+    "ficha.funcionamiento",
+    "ficha.voltaje",
+    "ficha.corriente",
+    "ficha.interfaz",
+    "ficha.entradas",
+    "ficha.salidas",
+    "ficha.dimensiones",
+    "ficha.datasheet",
+    "ficha.notas",
+    "especificaciones",
+    "pines",
+    "montaje",
+    "modelo",
+    "precios"
+   ]
+  },
+  {
+   "v": 2,
+   "fecha": "2026-12-03",
+   "nota": "Actualizado con datos de datasheet subido (lectura local) (aprobado): nombre, tipo, categoria, etiquetas, fabricante, referencia, ficha.descripcion, ficha.funcionamiento, ficha.voltaje, ficha.corriente, ficha.interfaz, ficha.entradas, ficha.salidas, ficha.dimensiones, ficha.datasheet, ficha.notas, especificaciones, pines, montaje, modelo, precios",
    "cambios": [
     "nombre",
     "tipo",
@@ -314,10 +295,10 @@
   "base": {
    "tipo": "prisma",
    "forma": "rect",
-   "L": 117,
-   "W": 79,
+   "L": 102.5,
+   "W": 71,
    "d": 25,
-   "espesor": 24,
+   "espesor": 25.5,
    "radio": 0,
    "color": "#1f2937"
   },
@@ -327,10 +308,10 @@
     "plantilla": "f_cil",
     "nombre": "SMA_TX1",
     "cara": "+X",
-    "x": 58.5,
-    "y": 24,
+    "x": 51.25,
+    "y": 21,
     "rot": 0,
-    "z": 12,
+    "z": 12.75,
     "params": {
      "d": 6.35,
      "alto": 9.5,
@@ -342,10 +323,10 @@
     "plantilla": "f_cil",
     "nombre": "SMA_RX1",
     "cara": "+X",
-    "x": 58.5,
-    "y": 8,
+    "x": 51.25,
+    "y": 7,
     "rot": 0,
-    "z": 12,
+    "z": 12.75,
     "params": {
      "d": 6.35,
      "alto": 9.5,
@@ -357,10 +338,10 @@
     "plantilla": "f_cil",
     "nombre": "SMA_RX2",
     "cara": "+X",
-    "x": 58.5,
-    "y": -8,
+    "x": 51.25,
+    "y": -7,
     "rot": 0,
-    "z": 12,
+    "z": 12.75,
     "params": {
      "d": 6.35,
      "alto": 9.5,
@@ -372,10 +353,10 @@
     "plantilla": "f_cil",
     "nombre": "SMA_TX2",
     "cara": "+X",
-    "x": 58.5,
-    "y": -24,
+    "x": 51.25,
+    "y": -21,
     "rot": 0,
-    "z": 12,
+    "z": 12.75,
     "params": {
      "d": 6.35,
      "alto": 9.5,
@@ -387,10 +368,10 @@
     "plantilla": "f_caja",
     "nombre": "RJ45_ETH",
     "cara": "-X",
-    "x": -58.5,
+    "x": -51.25,
     "y": -6,
     "rot": 0,
-    "z": 12,
+    "z": 12.75,
     "params": {
      "w": 16,
      "h": 13.5,
@@ -404,10 +385,10 @@
     "plantilla": "micro_usb",
     "nombre": "USB_DATA",
     "cara": "-X",
-    "x": -58.5,
-    "y": 12,
+    "x": -51.25,
+    "y": 11,
     "rot": 0,
-    "z": 10,
+    "z": 10.5,
     "params": {
      "sal": 1
     }
@@ -417,10 +398,10 @@
     "plantilla": "micro_usb",
     "nombre": "DC_IN_5V",
     "cara": "-X",
-    "x": -58.5,
-    "y": 24,
+    "x": -51.25,
+    "y": 22,
     "rot": 0,
-    "z": 10,
+    "z": 10.5,
     "params": {
      "sal": 1
     }
@@ -430,10 +411,10 @@
     "plantilla": "f_caja",
     "nombre": "MICROSD",
     "cara": "-X",
-    "x": -58.5,
-    "y": -24,
+    "x": -51.25,
+    "y": -22,
     "rot": 0,
-    "z": 10,
+    "z": 10.5,
     "params": {
      "w": 12,
      "h": 2,
@@ -449,18 +430,18 @@
     "eje": "x",
     "color": "#64748b",
     "circ": [
-     24,
-     12,
+     21,
+     12.75,
      3.175
     ],
-    "a0": 58.5,
-    "a1": 68,
-    "cx": 63.25,
-    "cy": 24,
+    "a0": 51.25,
+    "a1": 60.75,
+    "cx": 56,
+    "cy": 21,
     "w": 9.5,
     "h": 6.35,
-    "z0": 8.825,
-    "z1": 15.175,
+    "z0": 9.575,
+    "z1": 15.925,
     "pieza": "p1"
    },
    {
@@ -468,18 +449,18 @@
     "eje": "x",
     "color": "#64748b",
     "circ": [
-     8,
-     12,
+     7,
+     12.75,
      3.175
     ],
-    "a0": 58.5,
-    "a1": 68,
-    "cx": 63.25,
-    "cy": 8,
+    "a0": 51.25,
+    "a1": 60.75,
+    "cx": 56,
+    "cy": 7,
     "w": 9.5,
     "h": 6.35,
-    "z0": 8.825,
-    "z1": 15.175,
+    "z0": 9.575,
+    "z1": 15.925,
     "pieza": "p2"
    },
    {
@@ -487,18 +468,18 @@
     "eje": "x",
     "color": "#64748b",
     "circ": [
-     -8,
-     12,
+     -7,
+     12.75,
      3.175
     ],
-    "a0": 58.5,
-    "a1": 68,
-    "cx": 63.25,
-    "cy": -8,
+    "a0": 51.25,
+    "a1": 60.75,
+    "cx": 56,
+    "cy": -7,
     "w": 9.5,
     "h": 6.35,
-    "z0": 8.825,
-    "z1": 15.175,
+    "z0": 9.575,
+    "z1": 15.925,
     "pieza": "p3"
    },
    {
@@ -506,18 +487,18 @@
     "eje": "x",
     "color": "#64748b",
     "circ": [
-     -24,
-     12,
+     -21,
+     12.75,
      3.175
     ],
-    "a0": 58.5,
-    "a1": 68,
-    "cx": 63.25,
-    "cy": -24,
+    "a0": 51.25,
+    "a1": 60.75,
+    "cx": 56,
+    "cy": -21,
     "w": 9.5,
     "h": 6.35,
-    "z0": 8.825,
-    "z1": 15.175,
+    "z0": 9.575,
+    "z1": 15.925,
     "pieza": "p4"
    },
    {
@@ -527,29 +508,29 @@
     "pts": [
      [
       2,
-      5.25
+      6
      ],
      [
       -14,
-      5.25
+      6
      ],
      [
       -14,
-      18.75
+      19.5
      ],
      [
       2,
-      18.75
+      19.5
      ]
     ],
-    "a0": -59.5,
-    "a1": -58.5,
-    "cx": -59,
+    "a0": -52.25,
+    "a1": -51.25,
+    "cx": -51.75,
     "cy": -6,
     "w": 1,
     "h": 16,
-    "z0": 5.25,
-    "z1": 18.75,
+    "z0": 6,
+    "z1": 19.5,
     "pieza": "p5"
    },
    {
@@ -558,30 +539,30 @@
     "color": "#cbd5e1",
     "pts": [
      [
-      15.75,
-      7.7
+      14.75,
+      8.2
      ],
      [
-      8.25,
-      7.7
+      7.25,
+      8.2
      ],
      [
-      8.25,
-      13.3
+      7.25,
+      13.8
      ],
      [
-      15.75,
-      13.3
+      14.75,
+      13.8
      ]
     ],
-    "a0": -61.1,
-    "a1": -58.5,
-    "cx": -59.8,
-    "cy": 12,
+    "a0": -53.85,
+    "a1": -51.25,
+    "cx": -52.55,
+    "cy": 11,
     "w": 2.6,
     "h": 7.5,
-    "z0": 7.7,
-    "z1": 13.3,
+    "z0": 8.2,
+    "z1": 13.8,
     "pieza": "p6"
    },
    {
@@ -590,30 +571,30 @@
     "color": "#cbd5e1",
     "pts": [
      [
-      27.75,
-      7.7
+      25.75,
+      8.2
      ],
      [
-      20.25,
-      7.7
+      18.25,
+      8.2
      ],
      [
-      20.25,
-      13.3
+      18.25,
+      13.8
      ],
      [
-      27.75,
-      13.3
+      25.75,
+      13.8
      ]
     ],
-    "a0": -61.1,
-    "a1": -58.5,
-    "cx": -59.8,
-    "cy": 24,
+    "a0": -53.85,
+    "a1": -51.25,
+    "cx": -52.55,
+    "cy": 22,
     "w": 2.6,
     "h": 7.5,
-    "z0": 7.7,
-    "z1": 13.3,
+    "z0": 8.2,
+    "z1": 13.8,
     "pieza": "p7"
    },
    {
@@ -622,33 +603,34 @@
     "color": "#64748b",
     "pts": [
      [
-      -18,
-      9
+      -16,
+      9.5
      ],
      [
-      -30,
-      9
+      -28,
+      9.5
      ],
      [
-      -30,
-      11
+      -28,
+      11.5
      ],
      [
-      -18,
-      11
+      -16,
+      11.5
      ]
     ],
-    "a0": -59,
-    "a1": -58.5,
-    "cx": -58.75,
-    "cy": -24,
+    "a0": -51.75,
+    "a1": -51.25,
+    "cx": -51.5,
+    "cy": -22,
     "w": 0.5,
     "h": 12,
-    "z0": 9,
-    "z1": 11,
+    "z0": 9.5,
+    "z1": 11.5,
     "pieza": "p8"
    }
   ]
  },
- "modificado": "2026-12-03T19:53:46.278Z"
+ "cad_pendiente": true,
+ "modificado": "2026-12-03T19:59:42.730Z"
 }
