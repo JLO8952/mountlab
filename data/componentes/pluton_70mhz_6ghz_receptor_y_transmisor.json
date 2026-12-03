@@ -1,0 +1,604 @@
+{
+ "id": "pluton_70mhz_6ghz_receptor_y_transmisor",
+ "nombre": "Radio definida por software PLUTO+ SDR 70 MHz a 6 GHz 2RX 2TX Gigabit Ethernet",
+ "tipo": "electronico",
+ "categoria": "Comunicación RF",
+ "etiquetas": [
+  "SDR",
+  "RF",
+  "AD9363",
+  "Zynq-7010",
+  "FPGA",
+  "Gigabit Ethernet",
+  "ADALM-PLUTO",
+  "MIMO",
+  "2T2R",
+  "transceptor"
+ ],
+ "fabricante": "Open Source Hardware (proyecto plutoplus / compatible ADI ADALM-PLUTO)",
+ "referencia": "PLUTO+ (AD9363 + XC7Z010)",
+ "estado": "borrador",
+ "version": 1,
+ "unidad": "und",
+ "ficha": {
+  "descripcion": "Transceptor de radio definida por software (SDR) full-duplex 2RX y 2TX en carcasa metálica de aluminio anodizado negro para apantallamiento RFI. Compatible con el ecosistema ADI ADALM-PLUTO y librerías libiio, GNU Radio, SDR# y MATLAB.",
+  "funcionamiento": "Integra un transceptor RF ágil AD9363 acoplado a un SoC Xilinx Zynq-7010 (ARM Cortex-A9 + FPGA de 28k celdas lógicas) con 512 MB de RAM y 32 MB de Flash. Digitaliza y modula señales RF entre 325 MHz y 3.8 GHz de fábrica (expandible por firmware a 70 MHz - 6 GHz) con referencia VCTCXO de 40 MHz a 0.5 ppm y transferencia de muestras por Gigabit Ethernet o USB 2.0 OTG.",
+  "voltaje": "5 V DC (±0.5 V) por Micro-USB DC_IN; lógica interna I/O a 1.8 V; entrada reloj externo IPEX máx. 3.3 V",
+  "corriente": "2 A recomendados en entrada de 5 V DC",
+  "interfaz": "Gigabit Ethernet 1000 Mbps (RJ-45), USB 2.0 OTG (Micro-USB DATA), MicroSD (arranque), JTAG interno, PTT (GPIO0/MIO0)",
+  "entradas": "2x RF RX (SMA hembra: RX1, RX2), 1x Alimentación DC_IN 5 V (Micro-USB), 1x Reloj de referencia externo (IPEX interno, máx. 3.3 V), 1x Botón DFU",
+  "salidas": "2x RF TX (SMA hembra: TX1, TX2), 1x Control PTT mediante optoacoplador (GPIO0/MIO0, requiere circuito/relé externo)",
+  "dimensiones": "Carcasa aprox. 117 x 79 x 24 mm (1 fuente); PCB interna 100 x 67 mm; 4 conectores SMA en un costado; sin agujeros de montaje pasantes en carcasa",
+  "datasheet": "https://ae-pic-a1.aliexpress-media.com/kf/Se1c35a6c87ad4e23a4e5ce115f6cdbea4.pdf",
+  "notas": "Todos los pines de E/S internos operan estrictamente a 1.8 V (no toleran 3.3 V ni 5 V). Jumpers internos clave: URST-MIO46 para firmware Pluto+ con Ethernet; URST-MIO52 para firmware oficial ADI-PlutoSDR o modo DFU; SD-H a 1V8 para arranque desde MicroSD; EXCLK-GND para desactivar el oscilador interno al usar reloj externo IPEX; JTAG#-GND para depuración JTAG. Existen variantes de terceros con Zynq-7020 y USB-C."
+ },
+ "especificaciones": [
+  {
+   "param": "SoC / FPGA",
+   "valor": "Xilinx Zynq-7010 (XC7Z010), 28k LUTs"
+  },
+  {
+   "param": "Transceptor RF (ADC/DAC)",
+   "valor": "Analog Devices AD9363 (modificable por firmware a AD9361/AD9364)"
+  },
+  {
+   "param": "Canales RF",
+   "valor": "2 TX y 2 RX (full-duplex MIMO, 4x SMA hembra)"
+  },
+  {
+   "param": "Rango de frecuencia",
+   "valor": "325 MHz a 3.8 GHz nativo; 70 MHz a 6 GHz expandido por firmware"
+  },
+  {
+   "param": "Oscilador de referencia",
+   "valor": "VCTCXO 40 MHz, estabilidad 0.5 ppm, ajuste fino y entrada IPEX externa (máx. 3.3 V)"
+  },
+  {
+   "param": "Memoria RAM",
+   "valor": "512 MB"
+  },
+  {
+   "param": "Memoria Flash",
+   "valor": "32 MB"
+  },
+  {
+   "param": "Almacenamiento expandible",
+   "valor": "Ranura MicroSD (soporta arranque del sistema)"
+  },
+  {
+   "param": "Ethernet",
+   "valor": "Gigabit Ethernet 1000 Mbps (RJ-45)"
+  },
+  {
+   "param": "USB",
+   "valor": "Micro-USB 2.0 con soporte OTG"
+  },
+  {
+   "param": "Alimentación",
+   "valor": "5 V ± 0.5 V DC, 2 A (Micro-USB dedicada)"
+  },
+  {
+   "param": "Nivel lógico I/O interno",
+   "valor": "1.8 V"
+  },
+  {
+   "param": "Dimensiones PCB",
+   "valor": "100 x 67 mm"
+  },
+  {
+   "param": "Dimensiones carcasa (ref.)",
+   "valor": "117 x 79 x 24 mm"
+  },
+  {
+   "param": "Peso aproximado",
+   "valor": "110 g"
+  }
+ ],
+ "imagen": {
+  "src": "img/pluton_70mhz_6ghz_receptor_y_transmisor.jpg?v=1796327629045",
+  "origen": "foto subida en el chat"
+ },
+ "precios": [
+  {
+   "proveedor": "Banggood",
+   "precio_cop": 878086,
+   "url": "https://www.banggood.com/es/ADI-Pluto+-SDR-Software-Defined-Radio-70MHz-to-6GHz-AD9363-FPGA-Dual-Core-Gigabit-Ethernet-USB-OTG-External-Clock-Support-High-Accuracy-Signal-Processing-p-2034245.html",
+   "fecha": "2026-12",
+   "estimado": false
+  },
+  {
+   "proveedor": "Desertcart",
+   "precio_cop": 965295,
+   "url": "https://www.mercadolibre.com.co/pluto-70mhz-6ghz-ad9363-sdr-radio-receiver-transmitter-2x/p/MCO2000816066",
+   "fecha": "2026-12",
+   "estimado": false
+  }
+ ],
+ "busquedas": {},
+ "montaje": {
+  "origen": "centro",
+  "fijacion": "guia_deslizante",
+  "agujeros": [],
+  "altura_superior": 0,
+  "altura_inferior": 0,
+  "holgura_inferior_cableado": 0,
+  "nota": "Propuesto por el asistente a partir del datasheet: verificar con calibrador.",
+  "pcb": [
+   117,
+   79,
+   24
+  ],
+  "forma": "rect",
+  "base_tipo": "prisma"
+ },
+ "zonas": [
+  {
+   "tipo": "usb",
+   "nombre": "USB_DATA",
+   "cx": -59.8,
+   "cy": 12,
+   "w": 2.6,
+   "h": 7.5,
+   "z": [
+    7.7,
+    13.3
+   ],
+   "salida": "-X",
+   "holgura": 20,
+   "auto": true,
+   "pieza": "p6"
+  },
+  {
+   "tipo": "usb",
+   "nombre": "DC_IN_5V",
+   "cx": -59.8,
+   "cy": 24,
+   "w": 2.6,
+   "h": 7.5,
+   "z": [
+    7.7,
+    13.3
+   ],
+   "salida": "-X",
+   "holgura": 20,
+   "auto": true,
+   "pieza": "p7"
+  }
+ ],
+ "pines": [
+  {
+   "x": null,
+   "y": null,
+   "n": "TX1",
+   "func": "Salida RF canal de transmisión 1 (SMA hembra, costado +X)"
+  },
+  {
+   "x": null,
+   "y": null,
+   "n": "RX1",
+   "func": "Entrada RF canal de recepción 1 (SMA hembra, costado +X)"
+  },
+  {
+   "x": null,
+   "y": null,
+   "n": "RX2",
+   "func": "Entrada RF canal de recepción 2 (SMA hembra, costado +X)"
+  },
+  {
+   "x": null,
+   "y": null,
+   "n": "TX2",
+   "func": "Salida RF canal de transmisión 2 (SMA hembra, costado +X)"
+  },
+  {
+   "x": null,
+   "y": null,
+   "n": "ETH",
+   "func": "Puerto Gigabit Ethernet 1000 Mbps RJ-45 (costado -X)"
+  },
+  {
+   "x": null,
+   "y": null,
+   "n": "USB_DATA",
+   "func": "Puerto Micro-USB 2.0 OTG de datos (costado -X)"
+  },
+  {
+   "x": null,
+   "y": null,
+   "n": "DC_IN",
+   "func": "Entrada de alimentación 5 V ± 0.5 V a 2 A por Micro-USB (costado -X)"
+  },
+  {
+   "x": null,
+   "y": null,
+   "n": "MICROSD",
+   "func": "Ranura para tarjeta MicroSD de arranque y almacenamiento (costado -X)"
+  },
+  {
+   "x": null,
+   "y": null,
+   "n": "PTT",
+   "func": "Puerto de control Push-To-Talk vía GPIO0/MIO0 con optoacoplador"
+  },
+  {
+   "x": null,
+   "y": null,
+   "n": "EXCLK",
+   "func": "Entrada interna IPEX para reloj de referencia externo (máx. 3.3 V)"
+  }
+ ],
+ "archivos": {},
+ "historial": [
+  {
+   "v": 1,
+   "fecha": "2026-12-03",
+   "nota": "Creado con datos de datasheet subido (lectura local) (aprobado): nombre, tipo, categoria, etiquetas, fabricante, referencia, ficha.descripcion, ficha.funcionamiento, ficha.voltaje, ficha.corriente, ficha.interfaz, ficha.entradas, ficha.salidas, ficha.dimensiones, ficha.datasheet, ficha.notas, especificaciones, pines, montaje, modelo, precios",
+   "cambios": [
+    "nombre",
+    "tipo",
+    "categoria",
+    "etiquetas",
+    "fabricante",
+    "referencia",
+    "ficha.descripcion",
+    "ficha.funcionamiento",
+    "ficha.voltaje",
+    "ficha.corriente",
+    "ficha.interfaz",
+    "ficha.entradas",
+    "ficha.salidas",
+    "ficha.dimensiones",
+    "ficha.datasheet",
+    "ficha.notas",
+    "especificaciones",
+    "pines",
+    "montaje",
+    "modelo",
+    "precios"
+   ]
+  }
+ ],
+ "modelo": {
+  "version": 1,
+  "base": {
+   "tipo": "prisma",
+   "forma": "rect",
+   "L": 117,
+   "W": 79,
+   "d": 25,
+   "espesor": 24,
+   "radio": 0,
+   "color": "#1f2937"
+  },
+  "piezas": [
+   {
+    "id": "p1",
+    "plantilla": "f_cil",
+    "nombre": "SMA_TX1",
+    "cara": "+X",
+    "x": 58.5,
+    "y": 24,
+    "rot": 0,
+    "z": 12,
+    "params": {
+     "d": 6.35,
+     "alto": 9.5,
+     "color": "#64748b"
+    }
+   },
+   {
+    "id": "p2",
+    "plantilla": "f_cil",
+    "nombre": "SMA_RX1",
+    "cara": "+X",
+    "x": 58.5,
+    "y": 8,
+    "rot": 0,
+    "z": 12,
+    "params": {
+     "d": 6.35,
+     "alto": 9.5,
+     "color": "#64748b"
+    }
+   },
+   {
+    "id": "p3",
+    "plantilla": "f_cil",
+    "nombre": "SMA_RX2",
+    "cara": "+X",
+    "x": 58.5,
+    "y": -8,
+    "rot": 0,
+    "z": 12,
+    "params": {
+     "d": 6.35,
+     "alto": 9.5,
+     "color": "#64748b"
+    }
+   },
+   {
+    "id": "p4",
+    "plantilla": "f_cil",
+    "nombre": "SMA_TX2",
+    "cara": "+X",
+    "x": 58.5,
+    "y": -24,
+    "rot": 0,
+    "z": 12,
+    "params": {
+     "d": 6.35,
+     "alto": 9.5,
+     "color": "#64748b"
+    }
+   },
+   {
+    "id": "p5",
+    "plantilla": "f_caja",
+    "nombre": "RJ45_ETH",
+    "cara": "-X",
+    "x": -58.5,
+    "y": -6,
+    "rot": 0,
+    "z": 12,
+    "params": {
+     "w": 16,
+     "h": 13.5,
+     "alto": 1,
+     "r": 0,
+     "color": "#64748b"
+    }
+   },
+   {
+    "id": "p6",
+    "plantilla": "micro_usb",
+    "nombre": "USB_DATA",
+    "cara": "-X",
+    "x": -58.5,
+    "y": 12,
+    "rot": 0,
+    "z": 10,
+    "params": {
+     "sal": 1
+    }
+   },
+   {
+    "id": "p7",
+    "plantilla": "micro_usb",
+    "nombre": "DC_IN_5V",
+    "cara": "-X",
+    "x": -58.5,
+    "y": 24,
+    "rot": 0,
+    "z": 10,
+    "params": {
+     "sal": 1
+    }
+   },
+   {
+    "id": "p8",
+    "plantilla": "f_caja",
+    "nombre": "MICROSD",
+    "cara": "-X",
+    "x": -58.5,
+    "y": -24,
+    "rot": 0,
+    "z": 10,
+    "params": {
+     "w": 12,
+     "h": 2,
+     "alto": 0.5,
+     "r": 0,
+     "color": "#64748b"
+    }
+   }
+  ],
+  "cuerpos": [
+   {
+    "f": "perfil",
+    "eje": "x",
+    "color": "#64748b",
+    "circ": [
+     24,
+     12,
+     3.175
+    ],
+    "a0": 58.5,
+    "a1": 68,
+    "cx": 63.25,
+    "cy": 24,
+    "w": 9.5,
+    "h": 6.35,
+    "z0": 8.825,
+    "z1": 15.175,
+    "pieza": "p1"
+   },
+   {
+    "f": "perfil",
+    "eje": "x",
+    "color": "#64748b",
+    "circ": [
+     8,
+     12,
+     3.175
+    ],
+    "a0": 58.5,
+    "a1": 68,
+    "cx": 63.25,
+    "cy": 8,
+    "w": 9.5,
+    "h": 6.35,
+    "z0": 8.825,
+    "z1": 15.175,
+    "pieza": "p2"
+   },
+   {
+    "f": "perfil",
+    "eje": "x",
+    "color": "#64748b",
+    "circ": [
+     -8,
+     12,
+     3.175
+    ],
+    "a0": 58.5,
+    "a1": 68,
+    "cx": 63.25,
+    "cy": -8,
+    "w": 9.5,
+    "h": 6.35,
+    "z0": 8.825,
+    "z1": 15.175,
+    "pieza": "p3"
+   },
+   {
+    "f": "perfil",
+    "eje": "x",
+    "color": "#64748b",
+    "circ": [
+     -24,
+     12,
+     3.175
+    ],
+    "a0": 58.5,
+    "a1": 68,
+    "cx": 63.25,
+    "cy": -24,
+    "w": 9.5,
+    "h": 6.35,
+    "z0": 8.825,
+    "z1": 15.175,
+    "pieza": "p4"
+   },
+   {
+    "f": "perfil",
+    "eje": "x",
+    "color": "#64748b",
+    "pts": [
+     [
+      2,
+      5.25
+     ],
+     [
+      -14,
+      5.25
+     ],
+     [
+      -14,
+      18.75
+     ],
+     [
+      2,
+      18.75
+     ]
+    ],
+    "a0": -59.5,
+    "a1": -58.5,
+    "cx": -59,
+    "cy": -6,
+    "w": 1,
+    "h": 16,
+    "z0": 5.25,
+    "z1": 18.75,
+    "pieza": "p5"
+   },
+   {
+    "f": "perfil",
+    "eje": "x",
+    "color": "#cbd5e1",
+    "pts": [
+     [
+      15.75,
+      7.7
+     ],
+     [
+      8.25,
+      7.7
+     ],
+     [
+      8.25,
+      13.3
+     ],
+     [
+      15.75,
+      13.3
+     ]
+    ],
+    "a0": -61.1,
+    "a1": -58.5,
+    "cx": -59.8,
+    "cy": 12,
+    "w": 2.6,
+    "h": 7.5,
+    "z0": 7.7,
+    "z1": 13.3,
+    "pieza": "p6"
+   },
+   {
+    "f": "perfil",
+    "eje": "x",
+    "color": "#cbd5e1",
+    "pts": [
+     [
+      27.75,
+      7.7
+     ],
+     [
+      20.25,
+      7.7
+     ],
+     [
+      20.25,
+      13.3
+     ],
+     [
+      27.75,
+      13.3
+     ]
+    ],
+    "a0": -61.1,
+    "a1": -58.5,
+    "cx": -59.8,
+    "cy": 24,
+    "w": 2.6,
+    "h": 7.5,
+    "z0": 7.7,
+    "z1": 13.3,
+    "pieza": "p7"
+   },
+   {
+    "f": "perfil",
+    "eje": "x",
+    "color": "#64748b",
+    "pts": [
+     [
+      -18,
+      9
+     ],
+     [
+      -30,
+      9
+     ],
+     [
+      -30,
+      11
+     ],
+     [
+      -18,
+      11
+     ]
+    ],
+    "a0": -59,
+    "a1": -58.5,
+    "cx": -58.75,
+    "cy": -24,
+    "w": 0.5,
+    "h": 12,
+    "z0": 9,
+    "z1": 11,
+    "pieza": "p8"
+   }
+  ]
+ },
+ "cad_pendiente": true,
+ "modificado": "2026-12-03T19:53:46.278Z"
+}
