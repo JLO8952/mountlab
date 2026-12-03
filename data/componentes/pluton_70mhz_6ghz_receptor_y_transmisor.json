@@ -129,7 +129,28 @@
    24
   ],
   "forma": "rect",
-  "base_tipo": "prisma"
+  "base_tipo": "prisma",
+  "conexiones": {
+   "header": "ninguno",
+   "header_alto": 0,
+   "defecto": "soldado",
+   "soldado": {
+    "altura_superior": 0,
+    "altura_inferior": 0,
+    "holgura_inferior_cableado": 0,
+    "holgura_superior_cableado": 6,
+    "cable": "Cable soldado directo a la placa (AWG 24–28, silicona)",
+    "nota": "Pads o terminales: cables soldados directo."
+   },
+   "jumper": {
+    "altura_superior": 0,
+    "altura_inferior": 8.5,
+    "holgura_inferior_cableado": 22,
+    "holgura_superior_cableado": 0,
+    "cable": "Jumper Dupont 2.54 mm sobre headers",
+    "nota": "No trae header: para usar jumpers hay que soldar un header 2.54 mm hacia abajo."
+   }
+  }
  },
  "zonas": [
   {
@@ -227,7 +248,37 @@
    "func": "Entrada interna IPEX para reloj de referencia externo (máx. 3.3 V)"
   }
  ],
- "archivos": {},
+ "archivos": {
+  "dxf_huella": {
+   "nombre": "pluton_70mhz_6ghz_receptor_y_transmisor_v1_huella.dxf",
+   "version": 1,
+   "fecha": "2026-12-03",
+   "carpeta": "archivos/pluton_70mhz_6ghz_receptor_y_transmisor (repositorio)",
+   "url": "https://github.com/JLO8952/mountlab/raw/main/archivos/pluton_70mhz_6ghz_receptor_y_transmisor/pluton_70mhz_6ghz_receptor_y_transmisor_v1_huella.dxf"
+  },
+  "step_montaje": {
+   "nombre": "pluton_70mhz_6ghz_receptor_y_transmisor_v1_montaje.step",
+   "version": 1,
+   "fecha": "2026-12-03",
+   "carpeta": "archivos/pluton_70mhz_6ghz_receptor_y_transmisor (repositorio)",
+   "url": "https://github.com/JLO8952/mountlab/raw/main/archivos/pluton_70mhz_6ghz_receptor_y_transmisor/pluton_70mhz_6ghz_receptor_y_transmisor_v1_montaje.step"
+  },
+  "dxf_plano": {
+   "nombre": "pluton_70mhz_6ghz_receptor_y_transmisor_v1_plano.dxf",
+   "version": 1,
+   "fecha": "2026-12-03",
+   "carpeta": "archivos/pluton_70mhz_6ghz_receptor_y_transmisor (repositorio)",
+   "url": "https://github.com/JLO8952/mountlab/raw/main/archivos/pluton_70mhz_6ghz_receptor_y_transmisor/pluton_70mhz_6ghz_receptor_y_transmisor_v1_plano.dxf"
+  },
+  "datasheet": {
+   "nombre": "pluton_70mhz_6ghz_receptor_y_transmisor_datasheet.pdf",
+   "fuente": "https://ae-pic-a1.aliexpress-media.com/kf/Se1c35a6c87ad4e23a4e5ce115f6cdbea4.pdf",
+   "fecha": "2026-12-03",
+   "carpeta": "archivos/pluton_70mhz_6ghz_receptor_y_transmisor (repositorio)",
+   "url": "https://github.com/JLO8952/mountlab/raw/main/archivos/pluton_70mhz_6ghz_receptor_y_transmisor/pluton_70mhz_6ghz_receptor_y_transmisor_datasheet.pdf",
+   "kb": 121
+  }
+ },
  "historial": [
   {
    "v": 1,
@@ -599,6 +650,5 @@
    }
   ]
  },
- "cad_pendiente": true,
  "modificado": "2026-12-03T19:53:46.278Z"
 }
