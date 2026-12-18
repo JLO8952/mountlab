@@ -190,7 +190,28 @@
    68
   ],
   "forma": "rect",
-  "base_tipo": "prisma"
+  "base_tipo": "prisma",
+  "conexiones": {
+   "header": "ninguno",
+   "header_alto": 0,
+   "defecto": "soldado",
+   "soldado": {
+    "altura_superior": 0,
+    "altura_inferior": 0,
+    "holgura_inferior_cableado": 0,
+    "holgura_superior_cableado": 6,
+    "cable": "Cable soldado directo a la placa (AWG 24–28, silicona)",
+    "nota": "Pads o terminales: cables soldados directo."
+   },
+   "jumper": {
+    "altura_superior": 0,
+    "altura_inferior": 8.5,
+    "holgura_inferior_cableado": 22,
+    "holgura_superior_cableado": 0,
+    "cable": "Jumper Dupont 2.54 mm sobre headers",
+    "nota": "No trae header: para usar jumpers hay que soldar un header 2.54 mm hacia abajo."
+   }
+  }
  },
  "zonas": [
   {
@@ -310,6 +331,27 @@
    "fuente": "subido desde el chat: S-1200-1.pdf",
    "carpeta": "archivos/24v_50a_1200w_fuente_de_alimentacion_110 (repositorio)",
    "url": "https://github.com/JLO8952/mountlab/raw/main/archivos/24v_50a_1200w_fuente_de_alimentacion_110/24v_50a_1200w_fuente_de_alimentacion_110_datasheet.pdf"
+  },
+  "dxf_huella": {
+   "nombre": "24v_50a_1200w_fuente_de_alimentacion_110_v2_huella.dxf",
+   "version": 2,
+   "fecha": "2026-12-18",
+   "carpeta": "archivos/24v_50a_1200w_fuente_de_alimentacion_110 (repositorio)",
+   "url": "https://github.com/JLO8952/mountlab/raw/main/archivos/24v_50a_1200w_fuente_de_alimentacion_110/24v_50a_1200w_fuente_de_alimentacion_110_v2_huella.dxf"
+  },
+  "step_montaje": {
+   "nombre": "24v_50a_1200w_fuente_de_alimentacion_110_v2_montaje.step",
+   "version": 2,
+   "fecha": "2026-12-18",
+   "carpeta": "archivos/24v_50a_1200w_fuente_de_alimentacion_110 (repositorio)",
+   "url": "https://github.com/JLO8952/mountlab/raw/main/archivos/24v_50a_1200w_fuente_de_alimentacion_110/24v_50a_1200w_fuente_de_alimentacion_110_v2_montaje.step"
+  },
+  "dxf_plano": {
+   "nombre": "24v_50a_1200w_fuente_de_alimentacion_110_v2_plano.dxf",
+   "version": 2,
+   "fecha": "2026-12-18",
+   "carpeta": "archivos/24v_50a_1200w_fuente_de_alimentacion_110 (repositorio)",
+   "url": "https://github.com/JLO8952/mountlab/raw/main/archivos/24v_50a_1200w_fuente_de_alimentacion_110/24v_50a_1200w_fuente_de_alimentacion_110_v2_plano.dxf"
   }
  },
  "historial": [
@@ -758,6 +800,5 @@
     "pieza": "p7"
    }
   ]
- },
- "cad_pendiente": true
+ }
 }
