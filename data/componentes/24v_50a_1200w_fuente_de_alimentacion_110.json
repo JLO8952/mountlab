@@ -11,24 +11,25 @@
   "24v",
   "50a",
   "1200w",
-  "energia"
+  "energia",
+  "s-1200-24"
  ],
- "fabricante": "Genérico (Made in China)",
- "referencia": "B0DS297RJG",
+ "fabricante": "WEHO (Weihao Electronic) / Genérico",
+ "referencia": "S-1200-24 / B0DS297RJG",
  "estado": "borrador",
- "version": 1,
+ "version": 2,
  "unidad": "und",
  "ficha": {
-  "descripcion": "Convertidor AC a DC tipo fuente conmutada de alta potencia (24 V DC, hasta 50 A, 1200 W) con carcasa de aleación de aluminio esmerilado, ventilador interno, malla antipolvo e indicador LED de estado.",
-  "funcionamiento": "Convierte corriente alterna de red (110 V o 220 V AC, 50/60 Hz, seleccionable) en corriente continua regulada de 24 V DC. Suministra automáticamente entre 0 y 50 A según la demanda de la carga y cuenta con protecciones contra sobrecarga, sobrevoltaje, fugas y cortocircuito.",
-  "voltaje": "Entrada: 110V/220V AC (±15%, 50/60 Hz) | Salida: 24V DC",
-  "corriente": "0 a 50 A máx. (1200 W)",
-  "interfaz": "Bornera de tornillo de 9 posiciones",
-  "entradas": "AC 110V/220V ±15% (AC 115V-230V), 50/60 Hz (L, N, Tierra/PE)",
-  "salidas": "24V DC en 3 conjuntos de terminales (-V y +V en paralelo), hasta 50 A totales",
-  "dimensiones": "No especificadas en el documento ni en las fotografías adjuntas",
-  "datasheet": "",
-  "notas": "Verificar el selector de voltaje de entrada (110V/220V) antes de energizar. Existe discrepancia en la recomendación de carga continua: la descripción indica no superar el 85% de la potencia nominal (1020 W), mientras que la etiqueta del equipo indica no exceder el 80% (960 W); se recomienda tomar el 80% como límite conservador."
+  "descripcion": "Fuente de alimentación conmutada AC a DC de salida única de 24 V DC, 50 A (1200 W), con carcasa metálica perforada, ventilador de refrigeración incorporado, ajuste fino de voltaje (±10%) e indicador LED de estado.",
+  "funcionamiento": "Convierte tensión alterna de red seleccionable por interruptor (100~132 V AC o 200~264 V AC, 47~63 Hz; también admite 254~370 V DC según datasheet) en salida regulada de 24 V DC hasta 50 A. Integra protecciones contra sobrecarga (105%~135% con recuperación automática), sobrecorriente, sobrevoltaje y cortocircuito.",
+  "voltaje": "Entrada: 100~132V / 200~264V AC (selector) | Salida: 24V DC (±10% ajustable)",
+  "corriente": "0 a 50 A máx. (1200 W) | Arranque en frío: 45 A / 230V AC",
+  "interfaz": "Bornera de tornillo AC (L, N, PE) + terminales DC (M6 en S-1200-24; bornera de 9 pines en fotos)",
+  "entradas": "100~132V AC / 200~264V AC por interruptor (47~63 Hz), 254~370V DC",
+  "salidas": "24V DC regulada, 0~50 A (1200 W máx.), rizado 150 mVp-p",
+  "dimensiones": "291.0 x 132.0 x 68.0 mm (datasheet S-1200-24), 4 agujeros inferiores M3 (250.0 x 115.0 mm), peso 2.65 kg",
+  "datasheet": "S-1200-1.pdf (adjunto)",
+  "notas": "Verificar el selector de voltaje de entrada (110V/220V) antes de energizar. Precaución: el datasheet adjunto (WEHO S-1200-24) corresponde a una variante física diferente (291x132x68 mm, bornes M6 frontales y bornera AC trasera) a la foto del producto de Amazon (carcasa plateada con bornera única de 9 tornillos: L, N, PE y 3 pares -V/+V). Para uso continuo se recomienda no superar el 80% de la potencia nominal (960 W)."
  },
  "especificaciones": [
   {
@@ -37,11 +38,11 @@
   },
   {
    "param": "Frecuencia de entrada",
-   "valor": "50/60 Hz"
+   "valor": "47~63 Hz (50/60 Hz)"
   },
   {
    "param": "Voltaje de salida",
-   "valor": "24 V DC"
+   "valor": "24 V DC (±10% ajustable)"
   },
   {
    "param": "Corriente máxima de salida",
@@ -73,15 +74,71 @@
   },
   {
    "param": "Temperatura de operación",
-   "valor": "-10 a 60 °C"
+   "valor": "-10 a +50 °C (datasheet) / -10 a +60 °C (foto 2)"
   },
   {
    "param": "Temperatura de almacenamiento",
-   "valor": "-20 a 60 °C"
+   "valor": "-20 a +60 °C"
   },
   {
    "param": "Certificaciones en etiqueta",
    "valor": "FCC, CE"
+  },
+  {
+   "param": "Voltaje de entrada AC",
+   "valor": "100~132V AC / 200~264V AC (selector)"
+  },
+  {
+   "param": "Voltaje de entrada DC",
+   "valor": "254~370V DC"
+  },
+  {
+   "param": "Corriente de salida",
+   "valor": "0~50 A"
+  },
+  {
+   "param": "Rizado y ruido",
+   "valor": "150 mVp-p"
+  },
+  {
+   "param": "Estabilidad de línea / carga",
+   "valor": "±0.5% / ±0.5%"
+  },
+  {
+   "param": "Eficiencia",
+   "valor": "82%"
+  },
+  {
+   "param": "Corriente de arranque en frío",
+   "valor": "45 A / 230V AC"
+  },
+  {
+   "param": "Protección por sobrecarga",
+   "valor": "105%~135% corte de salida, recuperación automática"
+  },
+  {
+   "param": "Otras protecciones",
+   "valor": "Sobrecorriente, cortocircuito, sobrevoltaje y fugas"
+  },
+  {
+   "param": "Tiempo de encendido / subida / retención",
+   "valor": "2000 ms / 50 ms / 20 ms a 230V AC plena carga"
+  },
+  {
+   "param": "Voltaje soportado (aislamiento)",
+   "valor": "I/P-O/P: 1.5 kV, I/P-FG: 1.5 kV, O/P-FG: 0.5 kV (1 min)"
+  },
+  {
+   "param": "Resistencia de aislamiento",
+   "valor": "100 MΩ a 500V DC"
+  },
+  {
+   "param": "Dimensiones (S-1200-24)",
+   "valor": "291.0 x 132.0 x 68.0 mm"
+  },
+  {
+   "param": "Peso",
+   "valor": "2.65 kg"
   }
  ],
  "imagen": {
@@ -98,65 +155,163 @@
   }
  ],
  "busquedas": {},
- "montaje": null,
- "zonas": [],
+ "montaje": {
+  "origen": "centro",
+  "fijacion": "tornillo",
+  "agujeros": [
+   {
+    "x": -113.5,
+    "y": 56.5,
+    "d": 3
+   },
+   {
+    "x": 136.5,
+    "y": 56.5,
+    "d": 3
+   },
+   {
+    "x": -113.5,
+    "y": -58.5,
+    "d": 3
+   },
+   {
+    "x": 136.5,
+    "y": -58.5,
+    "d": 3
+   }
+  ],
+  "altura_superior": 0,
+  "altura_inferior": 0,
+  "holgura_inferior_cableado": 0,
+  "nota": "Propuesto por el asistente a partir del datasheet: verificar con calibrador.",
+  "pcb": [
+   291,
+   132,
+   68
+  ],
+  "forma": "rect",
+  "base_tipo": "prisma"
+ },
+ "zonas": [
+  {
+   "tipo": "conector",
+   "nombre": "Entrada AC (L, N, PE)",
+   "cx": -150.5,
+   "cy": 30,
+   "w": 10,
+   "h": 16.5,
+   "z": [
+    42,
+    49.5
+   ],
+   "salida": "-X",
+   "holgura": 15,
+   "auto": true,
+   "pieza": "p1"
+  },
+  {
+   "tipo": "led",
+   "nombre": "LED Estado",
+   "cx": 149.25,
+   "cy": -25,
+   "w": 7.5,
+   "h": 5,
+   "z": [
+    13.5,
+    18.5
+   ],
+   "salida": "+X",
+   "holgura": 2,
+   "auto": true,
+   "pieza": "p5"
+  },
+  {
+   "tipo": "ajuste",
+   "nombre": "V-ADJ",
+   "cx": 148.25,
+   "cy": -55,
+   "w": 5.5,
+   "h": 6.5,
+   "z": [
+    12.75,
+    19.25
+   ],
+   "salida": "+X",
+   "holgura": 5,
+   "auto": true,
+   "pieza": "p6"
+  },
+  {
+   "tipo": "boton",
+   "nombre": "Selector 110V/220V",
+   "cx": -80,
+   "cy": -67.8,
+   "w": 8.6,
+   "h": 3.6,
+   "z": [
+    32.2,
+    35.8
+   ],
+   "salida": "-Y",
+   "holgura": 5,
+   "auto": true,
+   "pieza": "p7"
+  }
+ ],
  "pines": [
   {
    "x": null,
    "y": null,
+   "n": "-V",
+   "func": "Salida DC Negativo (0V) - Borne M6 / 3 terminales en paralelo"
+  },
+  {
+   "x": null,
+   "y": null,
+   "n": "+V",
+   "func": "Salida DC Positivo (+24V) - Borne M6 / 3 terminales en paralelo"
+  },
+  {
    "n": "L",
-   "func": "Entrada AC Fase (110V/220V)"
+   "func": "Entrada AC Fase (110V/220V)",
+   "x": -150.5,
+   "y": 30,
+   "conector": "Entrada AC (L, N, PE)",
+   "pieza": "p1",
+   "idx": 0,
+   "cara": "-X"
   },
   {
-   "x": null,
-   "y": null,
    "n": "N",
-   "func": "Entrada AC Neutro"
+   "func": "Entrada AC Neutro",
+   "x": -145.5,
+   "y": 30,
+   "conector": "Entrada AC (L, N, PE)",
+   "pieza": "p1",
+   "idx": 1,
+   "cara": "-X"
   },
   {
-   "x": null,
-   "y": null,
    "n": "PE",
-   "func": "Tierra física / Chasis"
-  },
-  {
-   "x": null,
-   "y": null,
-   "n": "-V1",
-   "func": "Salida DC Negativo (0V) - Canal 1"
-  },
-  {
-   "x": null,
-   "y": null,
-   "n": "-V2",
-   "func": "Salida DC Negativo (0V) - Canal 2"
-  },
-  {
-   "x": null,
-   "y": null,
-   "n": "-V3",
-   "func": "Salida DC Negativo (0V) - Canal 3"
-  },
-  {
-   "x": null,
-   "y": null,
-   "n": "+V1",
-   "func": "Salida DC Positivo (+24V) - Canal 1"
-  },
-  {
-   "x": null,
-   "y": null,
-   "n": "+V2",
-   "func": "Salida DC Positivo (+24V) - Canal 2"
-  },
-  {
-   "x": null,
-   "y": null,
-   "n": "+V3",
-   "func": "Salida DC Positivo (+24V) - Canal 3"
+   "func": "Tierra física / Chasis (FG)",
+   "x": -140.5,
+   "y": 30,
+   "conector": "Entrada AC (L, N, PE)",
+   "pieza": "p1",
+   "idx": 2,
+   "cara": "-X"
   }
  ],
- "archivos": {},
+ "archivos": {
+  "datasheet": {
+   "nombre": "24v_50a_1200w_fuente_de_alimentacion_110_datasheet.pdf",
+   "fecha": "2026-12-18",
+   "subido": true,
+   "fuente": "subido desde el chat: S-1200-1.pdf",
+   "carpeta": "archivos/24v_50a_1200w_fuente_de_alimentacion_110 (repositorio)",
+   "url": "https://github.com/JLO8952/mountlab/raw/main/archivos/24v_50a_1200w_fuente_de_alimentacion_110/24v_50a_1200w_fuente_de_alimentacion_110_datasheet.pdf"
+  }
+ },
  "historial": [
   {
    "v": 1,
@@ -182,7 +337,427 @@
     "pines",
     "precios"
    ]
+  },
+  {
+   "v": 2,
+   "fecha": "2026-12-18",
+   "nota": "Actualizado con datos de datasheet subido (lectura local) (aprobado): nombre, tipo, categoria, etiquetas, fabricante, referencia, ficha.descripcion, ficha.funcionamiento, ficha.voltaje, ficha.corriente, ficha.interfaz, ficha.entradas, ficha.salidas, ficha.dimensiones, ficha.datasheet, ficha.notas, especificaciones, pines, montaje, modelo, precios",
+   "cambios": [
+    "nombre",
+    "tipo",
+    "categoria",
+    "etiquetas",
+    "fabricante",
+    "referencia",
+    "ficha.descripcion",
+    "ficha.funcionamiento",
+    "ficha.voltaje",
+    "ficha.corriente",
+    "ficha.interfaz",
+    "ficha.entradas",
+    "ficha.salidas",
+    "ficha.dimensiones",
+    "ficha.datasheet",
+    "ficha.notas",
+    "especificaciones",
+    "pines",
+    "montaje",
+    "modelo",
+    "precios"
+   ]
   }
  ],
- "modificado": "2026-12-18T15:36:21.679Z"
+ "modificado": "2026-12-18T15:40:02.558Z",
+ "modelo": {
+  "version": 1,
+  "base": {
+   "tipo": "prisma",
+   "forma": "rect",
+   "L": 291,
+   "W": 132,
+   "d": 25,
+   "espesor": 68,
+   "radio": 0,
+   "color": "#4b5563"
+  },
+  "piezas": [
+   {
+    "id": "p1",
+    "plantilla": "bornera",
+    "nombre": "Entrada AC (L, N, PE)",
+    "cara": "-X",
+    "x": -145.5,
+    "y": 30,
+    "rot": 0,
+    "z": 42,
+    "params": {
+     "n": 3
+    }
+   },
+   {
+    "id": "p2",
+    "plantilla": "f_cil",
+    "nombre": "Borne Salida +24V (M6)",
+    "cara": "+X",
+    "x": 145.5,
+    "y": -18,
+    "rot": 0,
+    "z": 34,
+    "params": {
+     "d": 14,
+     "alto": 30,
+     "color": "#64748b"
+    }
+   },
+   {
+    "id": "p3",
+    "plantilla": "f_cil",
+    "nombre": "Borne Salida -V (M6)",
+    "cara": "+X",
+    "x": 145.5,
+    "y": -44,
+    "rot": 0,
+    "z": 34,
+    "params": {
+     "d": 14,
+     "alto": 30,
+     "color": "#64748b"
+    }
+   },
+   {
+    "id": "p4",
+    "plantilla": "f_cil",
+    "nombre": "Ventilador",
+    "cara": "+X",
+    "x": 145.5,
+    "y": 32,
+    "rot": 0,
+    "z": 34,
+    "params": {
+     "d": 58,
+     "alto": 2,
+     "color": "#64748b"
+    }
+   },
+   {
+    "id": "p5",
+    "plantilla": "led_th",
+    "nombre": "LED Estado",
+    "cara": "+X",
+    "x": 145.5,
+    "y": -25,
+    "rot": 0,
+    "z": 16,
+    "params": {
+     "d": 5,
+     "color": "rojo"
+    }
+   },
+   {
+    "id": "p6",
+    "plantilla": "trimmer",
+    "nombre": "V-ADJ",
+    "cara": "+X",
+    "x": 145.5,
+    "y": -55,
+    "rot": 0,
+    "z": 16,
+    "params": {}
+   },
+   {
+    "id": "p7",
+    "plantilla": "interruptor",
+    "nombre": "Selector 110V/220V",
+    "cara": "-Y",
+    "x": -80,
+    "y": -66,
+    "rot": 0,
+    "z": 34,
+    "params": {}
+   }
+  ],
+  "cuerpos": [
+   {
+    "f": "perfil",
+    "eje": "x",
+    "color": "#2563eb",
+    "pts": [
+     [
+      38.25,
+      38.25
+     ],
+     [
+      21.75,
+      38.25
+     ],
+     [
+      21.75,
+      45.75
+     ],
+     [
+      38.25,
+      45.75
+     ]
+    ],
+    "a0": -155.5,
+    "a1": -145.5,
+    "cx": -150.5,
+    "cy": 30,
+    "w": 10,
+    "h": 16.5,
+    "z0": 38.25,
+    "z1": 45.75,
+    "pieza": "p1"
+   },
+   {
+    "f": "perfil",
+    "eje": "x",
+    "color": "#cbd5e1",
+    "circ": [
+     35,
+     41,
+     1.5
+    ],
+    "a0": -155.9,
+    "a1": -155.5,
+    "cx": -155.7,
+    "cy": 35,
+    "w": 0.4,
+    "h": 3,
+    "z0": 39.5,
+    "z1": 42.5,
+    "pieza": "p1"
+   },
+   {
+    "f": "perfil",
+    "eje": "x",
+    "color": "#cbd5e1",
+    "circ": [
+     30,
+     41,
+     1.5
+    ],
+    "a0": -155.9,
+    "a1": -155.5,
+    "cx": -155.7,
+    "cy": 30,
+    "w": 0.4,
+    "h": 3,
+    "z0": 39.5,
+    "z1": 42.5,
+    "pieza": "p1"
+   },
+   {
+    "f": "perfil",
+    "eje": "x",
+    "color": "#cbd5e1",
+    "circ": [
+     25,
+     41,
+     1.5
+    ],
+    "a0": -155.9,
+    "a1": -155.5,
+    "cx": -155.7,
+    "cy": 25,
+    "w": 0.4,
+    "h": 3,
+    "z0": 39.5,
+    "z1": 42.5,
+    "pieza": "p1"
+   },
+   {
+    "f": "perfil",
+    "eje": "x",
+    "color": "#64748b",
+    "circ": [
+     -18,
+     34,
+     7
+    ],
+    "a0": 145.5,
+    "a1": 175.5,
+    "cx": 160.5,
+    "cy": -18,
+    "w": 30,
+    "h": 14,
+    "z0": 27,
+    "z1": 41,
+    "pieza": "p2"
+   },
+   {
+    "f": "perfil",
+    "eje": "x",
+    "color": "#64748b",
+    "circ": [
+     -44,
+     34,
+     7
+    ],
+    "a0": 145.5,
+    "a1": 175.5,
+    "cx": 160.5,
+    "cy": -44,
+    "w": 30,
+    "h": 14,
+    "z0": 27,
+    "z1": 41,
+    "pieza": "p3"
+   },
+   {
+    "f": "perfil",
+    "eje": "x",
+    "color": "#64748b",
+    "circ": [
+     32,
+     34,
+     29
+    ],
+    "a0": 145.5,
+    "a1": 147.5,
+    "cx": 146.5,
+    "cy": 32,
+    "w": 2,
+    "h": 58,
+    "z0": 5,
+    "z1": 63,
+    "pieza": "p4"
+   },
+   {
+    "f": "perfil",
+    "eje": "x",
+    "color": "#dc2626",
+    "circ": [
+     -25,
+     16,
+     2.5
+    ],
+    "a0": 145.5,
+    "a1": 153,
+    "cx": 149.25,
+    "cy": -25,
+    "w": 7.5,
+    "h": 5,
+    "z0": 13.5,
+    "z1": 18.5,
+    "pieza": "p5"
+   },
+   {
+    "f": "perfil",
+    "eje": "x",
+    "color": "#2563eb",
+    "pts": [
+     [
+      -58.25,
+      12.75
+     ],
+     [
+      -51.75,
+      12.75
+     ],
+     [
+      -51.75,
+      19.25
+     ],
+     [
+      -58.25,
+      19.25
+     ]
+    ],
+    "a0": 145.5,
+    "a1": 150,
+    "cx": 147.75,
+    "cy": -55,
+    "w": 4.5,
+    "h": 6.5,
+    "z0": 12.75,
+    "z1": 19.25,
+    "pieza": "p6"
+   },
+   {
+    "f": "perfil",
+    "eje": "x",
+    "color": "#f1f5f9",
+    "circ": [
+     -55,
+     16,
+     1.5
+    ],
+    "a0": 150,
+    "a1": 151,
+    "cx": 150.5,
+    "cy": -55,
+    "w": 1,
+    "h": 3,
+    "z0": 14.5,
+    "z1": 17.5,
+    "pieza": "p6"
+   },
+   {
+    "f": "perfil",
+    "eje": "y",
+    "color": "#cbd5e1",
+    "pts": [
+     [
+      -84.3,
+      32.2
+     ],
+     [
+      -75.7,
+      32.2
+     ],
+     [
+      -75.7,
+      35.8
+     ],
+     [
+      -84.3,
+      35.8
+     ]
+    ],
+    "a0": -69.6,
+    "a1": -66,
+    "cx": -80,
+    "cy": -67.8,
+    "w": 8.6,
+    "h": 3.6,
+    "z0": 32.2,
+    "z1": 35.8,
+    "pieza": "p7"
+   },
+   {
+    "f": "perfil",
+    "eje": "y",
+    "color": "#1f2937",
+    "pts": [
+     [
+      -80.75,
+      35.8
+     ],
+     [
+      -79.25,
+      35.8
+     ],
+     [
+      -79.25,
+      37.4
+     ],
+     [
+      -80.75,
+      37.4
+     ]
+    ],
+    "a0": -69,
+    "a1": -67.5,
+    "cx": -80,
+    "cy": -68.25,
+    "w": 1.5,
+    "h": 1.5,
+    "z0": 35.8,
+    "z1": 37.4,
+    "pieza": "p7"
+   }
+  ]
+ },
+ "cad_pendiente": true
 }
