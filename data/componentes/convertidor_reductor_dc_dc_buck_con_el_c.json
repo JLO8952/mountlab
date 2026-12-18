@@ -87,8 +87,8 @@
   }
  ],
  "imagen": {
-  "src": "img/convertidor_reductor_dc_dc_buck_con_el_c.jpg?v=1796305624137",
-  "origen": "foto subida en el chat"
+  "src": "img/convertidor_reductor_dc_dc_buck_con_el_c.png?v=1797622979597",
+  "origen": "render del modelo 3D"
  },
  "precios": [
   {
@@ -358,6 +358,14 @@
    "nota": "Actualizado: precios",
    "cambios": [
     "precios"
+   ]
+  },
+  {
+   "v": 1,
+   "fecha": "2026-12-18",
+   "nota": "Actualizado: imagen",
+   "cambios": [
+    "imagen"
    ]
   }
  ],
@@ -743,5 +751,5 @@
    }
   ]
  },
- "modificado": "2026-12-03T14:15:59.513Z"
+ "modificado": "2026-12-18T19:42:58.150Z"
 }
