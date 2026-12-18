@@ -1,0 +1,188 @@
+{
+ "id": "24v_50a_1200w_fuente_de_alimentacion_110",
+ "nombre": "Fuente de alimentación conmutada 24V 50A 1200W (110V/220V AC a 24V DC)",
+ "tipo": "electronico",
+ "categoria": "Energía",
+ "etiquetas": [
+  "fuente de poder",
+  "fuente conmutada",
+  "smps",
+  "ac-dc",
+  "24v",
+  "50a",
+  "1200w",
+  "energia"
+ ],
+ "fabricante": "Genérico (Made in China)",
+ "referencia": "B0DS297RJG",
+ "estado": "borrador",
+ "version": 1,
+ "unidad": "und",
+ "ficha": {
+  "descripcion": "Convertidor AC a DC tipo fuente conmutada de alta potencia (24 V DC, hasta 50 A, 1200 W) con carcasa de aleación de aluminio esmerilado, ventilador interno, malla antipolvo e indicador LED de estado.",
+  "funcionamiento": "Convierte corriente alterna de red (110 V o 220 V AC, 50/60 Hz, seleccionable) en corriente continua regulada de 24 V DC. Suministra automáticamente entre 0 y 50 A según la demanda de la carga y cuenta con protecciones contra sobrecarga, sobrevoltaje, fugas y cortocircuito.",
+  "voltaje": "Entrada: 110V/220V AC (±15%, 50/60 Hz) | Salida: 24V DC",
+  "corriente": "0 a 50 A máx. (1200 W)",
+  "interfaz": "Bornera de tornillo de 9 posiciones",
+  "entradas": "AC 110V/220V ±15% (AC 115V-230V), 50/60 Hz (L, N, Tierra/PE)",
+  "salidas": "24V DC en 3 conjuntos de terminales (-V y +V en paralelo), hasta 50 A totales",
+  "dimensiones": "No especificadas en el documento ni en las fotografías adjuntas",
+  "datasheet": "",
+  "notas": "Verificar el selector de voltaje de entrada (110V/220V) antes de energizar. Existe discrepancia en la recomendación de carga continua: la descripción indica no superar el 85% de la potencia nominal (1020 W), mientras que la etiqueta del equipo indica no exceder el 80% (960 W); se recomienda tomar el 80% como límite conservador."
+ },
+ "especificaciones": [
+  {
+   "param": "Voltaje de entrada",
+   "valor": "AC 110V/220V ±15% (115V-230V)"
+  },
+  {
+   "param": "Frecuencia de entrada",
+   "valor": "50/60 Hz"
+  },
+  {
+   "param": "Voltaje de salida",
+   "valor": "24 V DC"
+  },
+  {
+   "param": "Corriente máxima de salida",
+   "valor": "50 A"
+  },
+  {
+   "param": "Potencia nominal",
+   "valor": "1200 W"
+  },
+  {
+   "param": "Carga continua recomendada",
+   "valor": "≤ 80% (etiqueta) / ≤ 85% (descripción)"
+  },
+  {
+   "param": "Canales de salida",
+   "valor": "3 pares de salida 24V DC (-V / +V)"
+  },
+  {
+   "param": "Refrigeración",
+   "valor": "Ventilador interno + carcasa metálica perforada con red antipolvo"
+  },
+  {
+   "param": "Material de la carcasa",
+   "valor": "Aleación de aluminio esmerilado / Metal case"
+  },
+  {
+   "param": "Protecciones",
+   "valor": "Sobrecarga, sobrevoltaje, fugas y cortocircuito"
+  },
+  {
+   "param": "Temperatura de operación",
+   "valor": "-10 a 60 °C"
+  },
+  {
+   "param": "Temperatura de almacenamiento",
+   "valor": "-20 a 60 °C"
+  },
+  {
+   "param": "Certificaciones en etiqueta",
+   "valor": "FCC, CE"
+  }
+ ],
+ "imagen": {
+  "src": "img/24v_50a_1200w_fuente_de_alimentacion_110.jpg?v=1797608184611",
+  "origen": "foto subida en el chat"
+ },
+ "precios": [
+  {
+   "proveedor": "Mercado Libre CO",
+   "precio_cop": 290000,
+   "url": "https://www.amazon.com/dp/B0DS297RJG",
+   "fecha": "2026-12",
+   "estimado": true
+  }
+ ],
+ "busquedas": {},
+ "montaje": null,
+ "zonas": [],
+ "pines": [
+  {
+   "x": null,
+   "y": null,
+   "n": "L",
+   "func": "Entrada AC Fase (110V/220V)"
+  },
+  {
+   "x": null,
+   "y": null,
+   "n": "N",
+   "func": "Entrada AC Neutro"
+  },
+  {
+   "x": null,
+   "y": null,
+   "n": "PE",
+   "func": "Tierra física / Chasis"
+  },
+  {
+   "x": null,
+   "y": null,
+   "n": "-V1",
+   "func": "Salida DC Negativo (0V) - Canal 1"
+  },
+  {
+   "x": null,
+   "y": null,
+   "n": "-V2",
+   "func": "Salida DC Negativo (0V) - Canal 2"
+  },
+  {
+   "x": null,
+   "y": null,
+   "n": "-V3",
+   "func": "Salida DC Negativo (0V) - Canal 3"
+  },
+  {
+   "x": null,
+   "y": null,
+   "n": "+V1",
+   "func": "Salida DC Positivo (+24V) - Canal 1"
+  },
+  {
+   "x": null,
+   "y": null,
+   "n": "+V2",
+   "func": "Salida DC Positivo (+24V) - Canal 2"
+  },
+  {
+   "x": null,
+   "y": null,
+   "n": "+V3",
+   "func": "Salida DC Positivo (+24V) - Canal 3"
+  }
+ ],
+ "archivos": {},
+ "historial": [
+  {
+   "v": 1,
+   "fecha": "2026-12-18",
+   "nota": "Creado con datos de datasheet subido (lectura local) (aprobado): nombre, tipo, categoria, etiquetas, fabricante, referencia, ficha.descripcion, ficha.funcionamiento, ficha.voltaje, ficha.corriente, ficha.interfaz, ficha.entradas, ficha.salidas, ficha.dimensiones, ficha.notas, especificaciones, pines, precios",
+   "cambios": [
+    "nombre",
+    "tipo",
+    "categoria",
+    "etiquetas",
+    "fabricante",
+    "referencia",
+    "ficha.descripcion",
+    "ficha.funcionamiento",
+    "ficha.voltaje",
+    "ficha.corriente",
+    "ficha.interfaz",
+    "ficha.entradas",
+    "ficha.salidas",
+    "ficha.dimensiones",
+    "ficha.notas",
+    "especificaciones",
+    "pines",
+    "precios"
+   ]
+  }
+ ],
+ "modificado": "2026-12-18T15:36:21.679Z"
+}
