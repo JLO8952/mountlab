@@ -1,0 +1,392 @@
+{
+ "id": "switch_de_escritorio_tp_link_ls1008g_gig",
+ "nombre": "Switch de escritorio TP-Link LS1008G Gigabit 8 puertos",
+ "tipo": "electronico",
+ "categoria": "Comunicación",
+ "etiquetas": [
+  "switch",
+  "gigabit",
+  "ethernet",
+  "rj45",
+  "8 puertos",
+  "tp-link",
+  "ls1008g",
+  "litewave",
+  "red",
+  "lan"
+ ],
+ "fabricante": "TP-Link",
+ "referencia": "LS1008G",
+ "estado": "borrador",
+ "version": 1,
+ "unidad": "und",
+ "ficha": {
+  "descripcion": "Switch de escritorio no administrable de 8 puertos Gigabit Ethernet (10/100/1000 Mbps) con negociación automática, Auto-MDI/MDIX, diseño sin ventilador (fanless), carcasa plástica y tecnología de ahorro energético Green Ethernet.",
+  "funcionamiento": "Opera en capa 2 mediante conmutación Store-and-Forward con capacidad de conmutación de 16 Gbps y tabla de direcciones MAC de 4K. Es Plug and Play (no requiere configuración) y ajusta automáticamente el consumo según el estado del enlace y la longitud del cable.",
+  "voltaje": "9V DC (adaptador externo 9V / 0.6A; algunas revisiones de hardware usan 5V DC / 0.6A)",
+  "corriente": "0.6 A máx. (consumo máximo ~3.9 W a 220V/50Hz)",
+  "interfaz": "8x RJ45 10/100/1000 Mbps (Auto-Negotiation / Auto-MDI/MDIX) + Jack DC",
+  "entradas": "Alimentación DC (Jack barrel), puertos Ethernet RJ45 bidireccionales",
+  "salidas": "8 puertos Ethernet Gigabit RJ45 bidireccionales, LEDs indicadores de encendido y enlace/actividad",
+  "dimensiones": "127.0 x 66.5 x 23.0 mm (carcasa completa); PCB interna con recorte en esquina sin cotas en foto_1",
+  "datasheet": "https://www.tp-link.com/us/home-networking/8-port-switch/ls1008g/#specifications",
+  "notas": "Confirmar el voltaje exacto en la etiqueta inferior antes de usar una fuente alterna, ya que TP-Link ha fabricado revisiones de 9V/0.6A y 5V/0.6A. Si se va a integrar únicamente la PCB interna (mostrada en foto_1) dentro de un gabinete propio, se deben medir directamente los recortes y el bloque de 8 puertos RJ45 con calibrador."
+ },
+ "especificaciones": [
+  {
+   "param": "Puertos",
+   "valor": "8 x 10/100/1000 Mbps RJ45 (Auto-Negotiation, Auto-MDI/MDIX)"
+  },
+  {
+   "param": "Estándares y protocolos",
+   "valor": "IEEE 802.3i, 802.3u, 802.3ab, 802.3x, 802.1p"
+  },
+  {
+   "param": "Capacidad de conmutación",
+   "valor": "16 Gbps"
+  },
+  {
+   "param": "Tabla de direcciones MAC",
+   "valor": "4K"
+  },
+  {
+   "param": "Jumbo Frame",
+   "valor": "16 KB"
+  },
+  {
+   "param": "Método de transferencia",
+   "valor": "Store and Forward"
+  },
+  {
+   "param": "Alimentación externa",
+   "valor": "9V DC / 0.6A (o 5V DC / 0.6A según versión de hardware)"
+  },
+  {
+   "param": "Consumo máximo de potencia",
+   "valor": "3.9 W (220V / 50Hz)"
+  },
+  {
+   "param": "Refrigeración",
+   "valor": "Pasiva (sin ventilador / fanless)"
+  },
+  {
+   "param": "Dimensiones (carcasa)",
+   "valor": "127.0 x 66.5 x 23.0 mm"
+  },
+  {
+   "param": "Temperatura de operación",
+   "valor": "0 a 40 °C"
+  },
+  {
+   "param": "Temperatura de almacenamiento",
+   "valor": "-40 a 70 °C"
+  },
+  {
+   "param": "Montaje",
+   "valor": "Escritorio o pared (ranuras traseras)"
+  }
+ ],
+ "imagen": {
+  "src": "img/switch_de_escritorio_tp_link_ls1008g_gig.jpg?v=1797623984731",
+  "origen": "foto subida en el chat"
+ },
+ "precios": [
+  {
+   "proveedor": "Mercado Libre CO",
+   "precio_cop": 95000,
+   "url": "https://www.tp-link.com/us/home-networking/8-port-switch/ls1008g/#specifications",
+   "fecha": "2026-12",
+   "estimado": true
+  }
+ ],
+ "busquedas": {},
+ "montaje": {
+  "origen": "centro",
+  "fijacion": "guia_deslizante",
+  "agujeros": [],
+  "altura_superior": 0.8,
+  "altura_inferior": 0,
+  "holgura_inferior_cableado": 0,
+  "nota": "Propuesto por el asistente a partir del datasheet: verificar con calibrador.",
+  "pcb": [
+   127,
+   66.5,
+   23
+  ],
+  "forma": "rect",
+  "base_tipo": "prisma"
+ },
+ "zonas": [
+  {
+   "tipo": "conector",
+   "nombre": "Entrada DC",
+   "cx": -45,
+   "cy": 38.75,
+   "w": 9,
+   "h": 11,
+   "z": [
+    4.5,
+    18.5
+   ],
+   "salida": "+Y",
+   "holgura": 25,
+   "auto": true,
+   "pieza": "p2"
+  },
+  {
+   "tipo": "led",
+   "nombre": "LED Power",
+   "cx": -52,
+   "cy": -24,
+   "w": 2,
+   "h": 1.25,
+   "z": [
+    23,
+    23.8
+   ],
+   "salida": "+Z",
+   "holgura": 2,
+   "auto": true,
+   "pieza": "p3"
+  }
+ ],
+ "pines": [
+  {
+   "x": null,
+   "y": null,
+   "n": "DC_IN",
+   "func": "Entrada de alimentación DC (Jack 2.1 mm, 9V/0.6A o 5V/0.6A según versión)"
+  },
+  {
+   "x": null,
+   "y": null,
+   "n": "LAN1",
+   "func": "Puerto Ethernet Gigabit RJ45 #1"
+  },
+  {
+   "x": null,
+   "y": null,
+   "n": "LAN2",
+   "func": "Puerto Ethernet Gigabit RJ45 #2"
+  },
+  {
+   "x": null,
+   "y": null,
+   "n": "LAN3",
+   "func": "Puerto Ethernet Gigabit RJ45 #3"
+  },
+  {
+   "x": null,
+   "y": null,
+   "n": "LAN4",
+   "func": "Puerto Ethernet Gigabit RJ45 #4"
+  },
+  {
+   "x": null,
+   "y": null,
+   "n": "LAN5",
+   "func": "Puerto Ethernet Gigabit RJ45 #5"
+  },
+  {
+   "x": null,
+   "y": null,
+   "n": "LAN6",
+   "func": "Puerto Ethernet Gigabit RJ45 #6"
+  },
+  {
+   "x": null,
+   "y": null,
+   "n": "LAN7",
+   "func": "Puerto Ethernet Gigabit RJ45 #7"
+  },
+  {
+   "x": null,
+   "y": null,
+   "n": "LAN8",
+   "func": "Puerto Ethernet Gigabit RJ45 #8"
+  }
+ ],
+ "archivos": {},
+ "historial": [
+  {
+   "v": 1,
+   "fecha": "2026-12-18",
+   "nota": "Creado con datos de datasheet subido (lectura local) (aprobado): nombre, tipo, categoria, etiquetas, fabricante, referencia, ficha.descripcion, ficha.funcionamiento, ficha.voltaje, ficha.corriente, ficha.interfaz, ficha.entradas, ficha.salidas, ficha.dimensiones, ficha.datasheet, ficha.notas, especificaciones, pines, montaje, modelo, precios",
+   "cambios": [
+    "nombre",
+    "tipo",
+    "categoria",
+    "etiquetas",
+    "fabricante",
+    "referencia",
+    "ficha.descripcion",
+    "ficha.funcionamiento",
+    "ficha.voltaje",
+    "ficha.corriente",
+    "ficha.interfaz",
+    "ficha.entradas",
+    "ficha.salidas",
+    "ficha.dimensiones",
+    "ficha.datasheet",
+    "ficha.notas",
+    "especificaciones",
+    "pines",
+    "montaje",
+    "modelo",
+    "precios"
+   ]
+  }
+ ],
+ "modelo": {
+  "version": 1,
+  "base": {
+   "tipo": "prisma",
+   "forma": "rect",
+   "L": 127,
+   "W": 66.5,
+   "d": 25,
+   "espesor": 23,
+   "radio": 0,
+   "color": "#f3f4f6"
+  },
+  "piezas": [
+   {
+    "id": "p1",
+    "plantilla": "f_caja",
+    "nombre": "Bloque 8x RJ45 Gigabit",
+    "cara": "-Y",
+    "x": 0,
+    "y": -33.25,
+    "rot": 0,
+    "z": 11.5,
+    "params": {
+     "w": 112,
+     "h": 13,
+     "alto": 1,
+     "r": 0,
+     "color": "#64748b"
+    }
+   },
+   {
+    "id": "p2",
+    "plantilla": "jack_dc",
+    "nombre": "Entrada DC",
+    "cara": "+Y",
+    "x": -45,
+    "y": 33.25,
+    "rot": 0,
+    "z": 11.5,
+    "params": {}
+   },
+   {
+    "id": "p3",
+    "plantilla": "led_smd",
+    "nombre": "LED Power",
+    "cara": "A",
+    "x": -52,
+    "y": -24,
+    "rot": 0,
+    "z": 0,
+    "params": {}
+   }
+  ],
+  "cuerpos": [
+   {
+    "f": "perfil",
+    "eje": "y",
+    "color": "#64748b",
+    "pts": [
+     [
+      -56,
+      5
+     ],
+     [
+      56,
+      5
+     ],
+     [
+      56,
+      18
+     ],
+     [
+      -56,
+      18
+     ]
+    ],
+    "a0": -34.25,
+    "a1": -33.25,
+    "cx": 0,
+    "cy": -33.75,
+    "w": 112,
+    "h": 1,
+    "z0": 5,
+    "z1": 18,
+    "pieza": "p1"
+   },
+   {
+    "f": "perfil",
+    "eje": "y",
+    "color": "#1f2937",
+    "pts": [
+     [
+      -40.5,
+      4.5
+     ],
+     [
+      -49.5,
+      4.5
+     ],
+     [
+      -49.5,
+      18.5
+     ],
+     [
+      -40.5,
+      18.5
+     ]
+    ],
+    "a0": 33.25,
+    "a1": 44.25,
+    "cx": -45,
+    "cy": 38.75,
+    "w": 9,
+    "h": 11,
+    "z0": 4.5,
+    "z1": 18.5,
+    "pieza": "p2"
+   },
+   {
+    "f": "perfil",
+    "eje": "y",
+    "color": "#334155",
+    "circ": [
+     -45,
+     18.5,
+     3
+    ],
+    "a0": 36.25,
+    "a1": 42.25,
+    "cx": -45,
+    "cy": 39.25,
+    "w": 6,
+    "h": 6,
+    "z0": 15.5,
+    "z1": 21.5,
+    "pieza": "p2"
+   },
+   {
+    "f": "caja",
+    "cx": -52,
+    "cy": -24,
+    "z0": 23,
+    "z1": 23.8,
+    "color": "#facc15",
+    "pieza": "p3",
+    "w": 2,
+    "h": 1.25
+   }
+  ]
+ },
+ "cad_pendiente": true,
+ "modificado": "2026-12-18T19:59:42.737Z"
+}
