@@ -24,7 +24,10 @@
   "notas": "Modelo generado desde STEP (SE-1200 series.STEP; 48 piezas). El archivo no se guarda."
  },
  "especificaciones": [],
- "imagen": null,
+ "imagen": {
+  "src": "img/se_1200_series.png?v=1797622914303",
+  "origen": "render del modelo 3D"
+ },
  "precios": [],
  "busquedas": {},
  "archivos": {
@@ -14474,7 +14477,15 @@
    "v": 1,
    "fecha": "2026-12-18",
    "nota": "Modelo generado desde STEP (SE-1200 series.STEP; 48 piezas). El archivo no se guarda."
+  },
+  {
+   "v": 1,
+   "fecha": "2026-12-18",
+   "nota": "Actualizado: imagen",
+   "cambios": [
+    "imagen"
+   ]
   }
  ],
- "modificado": "2026-12-18T17:12:01.526Z"
+ "modificado": "2026-12-18T19:41:52.252Z"
 }
