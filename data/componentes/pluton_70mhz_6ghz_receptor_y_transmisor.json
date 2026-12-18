@@ -99,8 +99,8 @@
   }
  ],
  "imagen": {
-  "src": "img/pluton_70mhz_6ghz_receptor_y_transmisor.jpg?v=1796327629045",
-  "origen": "foto subida en el chat"
+  "src": "img/pluton_70mhz_6ghz_receptor_y_transmisor.png?v=1797622967368",
+  "origen": "render del modelo 3D"
  },
  "precios": [
   {
@@ -338,6 +338,14 @@
     "montaje",
     "modelo",
     "precios"
+   ]
+  },
+  {
+   "v": 2,
+   "fecha": "2026-12-18",
+   "nota": "Actualizado: imagen",
+   "cambios": [
+    "imagen"
    ]
   }
  ],
@@ -682,5 +690,5 @@
    }
   ]
  },
- "modificado": "2026-12-03T19:59:42.730Z"
+ "modificado": "2026-12-18T19:42:45.958Z"
 }
